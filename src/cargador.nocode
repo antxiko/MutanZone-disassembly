@@ -1,0 +1,3 @@
+# Zonas de datos del cargador
+0xBFFA 0xC000   # cabecera del BIN
+0xC25C 0xC401   # restos de memoria

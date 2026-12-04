@@ -1,0 +1,128 @@
+# Puntos de entrada que el trazado no deduce solo. Generado por tools/entradas.py desde las tablas.
+
+0x0103   # arranque: el cargador acaba en jp 0x0103
+0x9550   # la interrupcion: el juego escribe jp 0x9550 en 0x0038
+0x9099   # H.TIMI: el juego escribe jp 0x9099 en 0xFD9F
+
+# Descriptores de objeto en 0x64A9 (48 tipos de 7 bytes): manejador de cada cuadro y de arranque
+0x4CAE   # tipo 0, cada cuadro (0x64AA)
+0x35D8   # tipo 0, arranque (0x64AC)
+0x380F   # tipo 1, arranque (0x64B3)
+0x4C8E   # tipo 2, cada cuadro (0x64B8)
+0x66D2   # tipo 2, arranque (0x64BA)
+0x6746   # tipo 3, arranque (0x64C1)
+0x674B   # tipo 4, arranque (0x64C8)
+0x6754   # tipo 7, arranque (0x64DD)
+0x678E   # tipo 8, arranque (0x64E4)
+0x4D75   # tipo 9, cada cuadro (0x64E9)
+0x67CC   # tipo 9, arranque (0x64EB)
+0x4CD2   # tipo 10, cada cuadro (0x64F0)
+0x66A8   # tipo 10, arranque (0x64F2)
+0x67D7   # tipo 11, arranque (0x64F9)
+0x4D7E   # tipo 12, cada cuadro (0x64FE)
+0x67FB   # tipo 12, arranque (0x6500)
+0x4D8D   # tipo 13, cada cuadro (0x6505)
+0x6817   # tipo 13, arranque (0x6507)
+0x4DA1   # tipo 14, cada cuadro (0x650C)
+0x6862   # tipo 14, arranque (0x650E)
+0x687A   # tipo 15, arranque (0x6515)
+0x689E   # tipo 16, arranque (0x651C)
+0x68AF   # tipo 17, arranque (0x6523)
+0x68DD   # tipo 18, arranque (0x652A)
+0x6B05   # tipo 19, arranque (0x6531)
+0x4E5A   # tipo 20, arranque (0x6538)
+0x6A51   # tipo 21, arranque (0x653F)
+0x6A92   # tipo 22, arranque (0x6546)
+0x8BB8   # tipo 23, arranque (0x654D)
+0x8BD9   # tipo 24, arranque (0x6554)
+0x8C46   # tipo 25, arranque (0x655B)
+0x8C54   # tipo 26, arranque (0x6562)
+0x4D3A   # tipo 27, cada cuadro (0x6567)
+0x69EA   # tipo 27, arranque (0x6569)
+0x6A0D   # tipo 28, arranque (0x6570)
+0x6AA6   # tipo 29, arranque (0x6577)
+0x6AD3   # tipo 31, arranque (0x6585)
+0x4D14   # tipo 33, cada cuadro (0x6591)
+0x6B58   # tipo 33, arranque (0x6593)
+0x6BC5   # tipo 34, arranque (0x659A)
+0x4CF4   # tipo 35, cada cuadro (0x659F)
+0x6BD8   # tipo 35, arranque (0x65A1)
+0x6C52   # tipo 36, arranque (0x65A8)
+0x6C63   # tipo 37, arranque (0x65AF)
+0x6C7D   # tipo 38, arranque (0x65B6)
+0x4CE7   # tipo 39, cada cuadro (0x65BB)
+0x6CE9   # tipo 39, arranque (0x65BD)
+0x6D58   # tipo 40, arranque (0x65C4)
+0x6D5F   # tipo 41, arranque (0x65CB)
+0x6DAC   # tipo 43, arranque (0x65D9)
+0x6E22   # tipo 46, arranque (0x65EE)
+0x6E5D   # tipo 47, arranque (0x65F5)
+
+# Tablas de estados 0x65F9-0x6626: una palabra por estado, se saltan con jp (hl)
+0x38AB   # estado de la palabra 0x65F9
+0x3950   # estado de la palabra 0x65FB
+0x395F   # estado de la palabra 0x65FD
+0x396E   # estado de la palabra 0x65FF
+0x389C   # estado de la palabra 0x6601
+0x6728   # estado de la palabra 0x6603
+0x673A   # estado de la palabra 0x6605
+0x6734   # estado de la palabra 0x6607
+0x672E   # estado de la palabra 0x6609
+0x6853   # estado de la palabra 0x660B
+0x6913   # estado de la palabra 0x660D
+0x6A85   # estado de la palabra 0x660F
+0x6AC8   # estado de la palabra 0x6611
+0x6AF4   # estado de la palabra 0x6613
+0x6B26   # estado de la palabra 0x6615
+0x6B74   # estado de la palabra 0x6617
+0x6C49   # estado de la palabra 0x6619
+0x6CD8   # estado de la palabra 0x661B
+0x6D47   # estado de la palabra 0x661D
+0x6D7C   # estado de la palabra 0x661F
+0x6D8C   # estado de la palabra 0x6621
+0x6D90   # estado de la palabra 0x6625
+
+# Comandos del interprete de musica: tabla de 0x9991, 15 entradas, se saltan con jp (hl) en 0x9BFC
+0x9BFD   # comando 0 (0x9991)
+0x9C07   # comando 2 (0x9993)
+0x9C18   # comando 4 (0x9995)
+0x9C5F   # comando 6 (0x9997)
+0x9C85   # comando 8 (0x9999)
+0x9C68   # comando 10 (0x999B)
+0x9CA2   # comando 12 (0x999D)
+0x9CAD   # comando 14 (0x999F)
+0x9CC0   # comando 16 (0x99A1)
+0x9CD3   # comando 18 (0x99A3)
+0x9CF5   # comando 20 (0x99A5)
+0x9D1A   # comando 22 (0x99A7)
+0x9D34   # comando 24 (0x99A9)
+0x9D41   # comando 26 (0x99AB)
+0x9CDF   # comando 28 (0x99AD)
+
+# Movimientos del jugador: listas de (direccion pulsada, rutina) acabadas en 0xFF, jp (hl) en 0x3606
+0x3607   # lista 0x7029, direccion 0x08
+0x3630   # lista 0x7029, direccion 0x04
+0x3659   # lista 0x7029, direccion 0x01
+0x3667   # lista 0x7029, direccion 0x09
+0x3672   # lista 0x7029, direccion 0x05
+0x36F9   # lista 0x7029, direccion 0x00
+
+# Codigo SIN LLAMAR: ningun call, jp, jr ni palabra de la memoria apunta aqui (buscado en las 64 KB)
+# y ninguna partida lo ejecuta; se declara para que se lea como codigo
+0x0413   # SIN LLAMAR: ld hl,0x9D8E delante de musica_hl: la musica_partida de la parte 1 (0x0403)
+0x484B   # SIN LLAMAR: ajusta el dibujo por C o B: el mismo trozo suelto que la parte 1 en 0x47F4
+0x4888   # SIN LLAMAR: recupera tipo, Y y X de la entrada de aparcados del objeto
+0x4B4F   # SIN LLAMAR: ld iy,0xA305 / ld b,0x16 delante de una rutina: entrada sin uso
+0x4B8D   # SIN LLAMAR: persigue: la 0x4B11 de la parte 1
+0x4BFE   # SIN LLAMAR: toca_jugador_ficha: la 0x4B82 de la parte 1
+0x4C89   # SIN LLAMAR: call 0x4C8E y salta: el principio de mata_y_muere de la parte 1
+0x4CAF   # SIN LLAMAR: muere_borrado: la 0x4C73 de la parte 1
+0x85F3   # SIN LLAMAR: anda: la 0x8E91 de la parte 1
+0x868A   # SIN LLAMAR: salto_largo: la 0x8F28 de la parte 1
+0x86EE   # SIN LLAMAR: anda_y_gira: la 0x8F8F de la parte 1
+0x8738   # SIN LLAMAR: persigue_paso: la 0x8FD9 de la parte 1
+0x8778   # SIN LLAMAR: cae_lado: la 0x9019 de la parte 1
+0x92B6   # SIN LLAMAR: color_zona_inicial: la 0x9B83 de la parte 1
+0x9384   # SIN LLAMAR: rellena con A 0x1C x 0x30 de la VRAM desde 0x2648
+0x94A3   # SIN LLAMAR: letrero_final: la 0x9E04 de la parte 1
+0x9543   # SIN LLAMAR: desengancha H.TIMI: la 0x9EA4 de la parte 1

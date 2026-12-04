@@ -1,0 +1,734 @@
+# Generado por tools/datos.py: no tocar a mano
+D 0x041B 0x0499 dibujos_por_tipo  Los dibujos de cada tipo de objeto: 63 palabras, cada una a la tabla de su tipo
+D 0x0499 0x0527 dibujos_t00  Los dibujos del tipo 0: 71 palabras (bit 15: se pinta girado)
+D 0x0527 0x053B dibujos_t01  Los dibujos del tipo 1: 10 palabras (bit 15: se pinta girado)
+D 0x053B 0x054D dibujos_t02  Los dibujos del tipo 2: 9 palabras (bit 15: se pinta girado)
+D 0x054D 0x054F dibujos_t03  Los dibujos del tipo 3, 4, 12, 13, 35, 44, 46, 51, 52, 53, 57, 60: 1 palabras (bit 15: se pinta girado)
+D 0x054F 0x0553 dibujos_t05  Los dibujos del tipo 5: 2 palabras (bit 15: se pinta girado)
+D 0x0553 0x055B dibujos_t06  Los dibujos del tipo 6: 4 palabras (bit 15: se pinta girado)
+D 0x055B 0x056B dibujos_t07  Los dibujos del tipo 7: 8 palabras (bit 15: se pinta girado)
+D 0x056B 0x057F dibujos_t08  Los dibujos del tipo 8: 10 palabras (bit 15: se pinta girado)
+D 0x057F 0x0587 dibujos_t09  Los dibujos del tipo 9: 4 palabras (bit 15: se pinta girado)
+D 0x0587 0x058F dibujos_t10  Los dibujos del tipo 10: 4 palabras (bit 15: se pinta girado)
+D 0x058F 0x0593 dibujos_t11  Los dibujos del tipo 11: 2 palabras (bit 15: se pinta girado)
+D 0x0593 0x059B dibujos_t14  Los dibujos del tipo 14: 4 palabras (bit 15: se pinta girado)
+D 0x059B 0x05A3 dibujos_t15  Los dibujos del tipo 15: 4 palabras (bit 15: se pinta girado)
+D 0x05A3 0x05A7 dibujos_t16  Los dibujos del tipo 16: 2 palabras (bit 15: se pinta girado)
+D 0x05A7 0x05AB dibujos_t17  Los dibujos del tipo 17: 2 palabras (bit 15: se pinta girado)
+D 0x05AB 0x05B9 dibujos_t18  Los dibujos del tipo 18: 7 palabras (bit 15: se pinta girado)
+D 0x05B9 0x05C3 dibujos_t19  Los dibujos del tipo 19: 5 palabras (bit 15: se pinta girado)
+D 0x05C3 0x05C9 dibujos_t20  Los dibujos del tipo 20: 3 palabras (bit 15: se pinta girado)
+D 0x05C9 0x05CF dibujos_t21  Los dibujos del tipo 21: 3 palabras (bit 15: se pinta girado)
+D 0x05CF 0x05D5 dibujos_t22  Los dibujos del tipo 22: 3 palabras (bit 15: se pinta girado)
+D 0x05D5 0x05D9 dibujos_t23  Los dibujos del tipo 23: 2 palabras (bit 15: se pinta girado)
+D 0x05D9 0x05EB dibujos_t24  Los dibujos del tipo 24: 9 palabras (bit 15: se pinta girado)
+D 0x05EB 0x05FD dibujos_t25  Los dibujos del tipo 25: 9 palabras (bit 15: se pinta girado)
+D 0x05FD 0x0621 dibujos_t26  Los dibujos del tipo 26: 18 palabras (bit 15: se pinta girado)
+D 0x0621 0x0625 dibujos_t27  Los dibujos del tipo 27: 2 palabras (bit 15: se pinta girado)
+D 0x0625 0x0639 dibujos_t28  Los dibujos del tipo 28: 10 palabras (bit 15: se pinta girado)
+D 0x0639 0x063D dibujos_t29  Los dibujos del tipo 29: 2 palabras (bit 15: se pinta girado)
+D 0x063D 0x063F dibujos_t30  Los dibujos del tipo 30: 1 palabras (bit 15: se pinta girado)
+D 0x063F 0x0647 dibujos_t31  Los dibujos del tipo 31: 4 palabras (bit 15: se pinta girado)
+D 0x0647 0x064F dibujos_t32  Los dibujos del tipo 32: 4 palabras (bit 15: se pinta girado)
+D 0x064F 0x065F dibujos_t33  Los dibujos del tipo 33: 8 palabras (bit 15: se pinta girado)
+D 0x065F 0x0667 dibujos_t34  Los dibujos del tipo 34: 4 palabras (bit 15: se pinta girado)
+D 0x0667 0x066F dibujos_t36  Los dibujos del tipo 36: 4 palabras (bit 15: se pinta girado)
+D 0x066F 0x0673 dibujos_t37  Los dibujos del tipo 37: 2 palabras (bit 15: se pinta girado)
+D 0x0673 0x0675 dibujos_t38  Los dibujos del tipo 38: 1 palabras (bit 15: se pinta girado)
+D 0x0675 0x067D dibujos_t39  Los dibujos del tipo 39: 4 palabras (bit 15: se pinta girado)
+D 0x067D 0x0685 dibujos_t40  Los dibujos del tipo 40: 4 palabras (bit 15: se pinta girado)
+D 0x0685 0x06A1 dibujos_t42  Los dibujos del tipo 42: 14 palabras (bit 15: se pinta girado)
+D 0x06A1 0x06A3 dibujos_t43  Los dibujos del tipo 43: 1 palabras (bit 15: se pinta girado)
+D 0x06A3 0x06A7 dibujos_t45  Los dibujos del tipo 45: 2 palabras (bit 15: se pinta girado)
+D 0x06A7 0x06B7 dibujos_t47  Los dibujos del tipo 47: 8 palabras (bit 15: se pinta girado)
+D 0x06B7 0x06B9 dibujos_t48  Los dibujos del tipo 48: 1 palabras (bit 15: se pinta girado)
+D 0x06B9 0x06C1 dibujos_t49  Los dibujos del tipo 49: 4 palabras (bit 15: se pinta girado)
+D 0x06C1 0x06C3 dibujos_t50  Los dibujos del tipo 50: 1 palabras (bit 15: se pinta girado)
+D 0x06C3 0x06CB dibujos_t54  Los dibujos del tipo 54: 4 palabras (bit 15: se pinta girado)
+D 0x06CB 0x06D3 dibujos_t41  Los dibujos del tipo 41, 55: 4 palabras (bit 15: se pinta girado)
+D 0x06D3 0x06D5 dibujos_t56  Los dibujos del tipo 56: 1 palabras (bit 15: se pinta girado)
+D 0x06D5 0x06DD dibujos_t58  Los dibujos del tipo 58: 4 palabras (bit 15: se pinta girado)
+D 0x06DD 0x06E1 dibujos_t59  Los dibujos del tipo 59: 2 palabras (bit 15: se pinta girado)
+D 0x06E1 0x06E9 dibujos_t61  Los dibujos del tipo 61: 4 palabras (bit 15: se pinta girado)
+D 0x06E9 0x06ED dibujos_t62  Los dibujos del tipo 62: 2 palabras (bit 15: se pinta girado)
+D 0x06ED 0x070F camino_visor  El camino del visor: tramos (pasos, dy, dx) hasta 0xFF y dos palabras: el mismo camino (mientras queden vueltas) y el siguiente; dos zigzags, 0x06ED y 0x06FE, que se alternan
+D 0x070F 0x0716 comp_070f  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x0716 0x071D comp_0716  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x071D 0x0729 comp_071d  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0729 0x0735 comp_0729  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0735 0x0741 comp_0735  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0741 0x0748 comp_0741  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x0748 0x074F comp_0748  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x074F 0x0754 comp_074f  Dibujo compuesto: el dibujo 0x221F y la lista de piezas 0x0759 (tantas como diga el objeto en +6)
+D 0x0754 0x0759 comp_0754  Dibujo compuesto: el dibujo 0x2259 y la lista de piezas 0x0759 (tantas como diga el objeto en +6)
+D 0x0759 0x077C piezas_0759  Lista de piezas (5 bytes: dy, dx, dx girado, dibujo) del compuesto 0x0754
+D 0x077C 0x0783 comp_077c  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x0783 0x078A comp_0783  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x078A 0x079B comp_078a  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x079B 0x07B1 comp_079b  Dibujo compuesto de 4 piezas (dy, dx, dx girado, dibujo)
+D 0x07B1 0x07BD comp_07b1  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x07BD 0x07CE comp_07bd  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x07CE 0x07E4 comp_07ce  Dibujo compuesto de 4 piezas (dy, dx, dx girado, dibujo)
+D 0x07E4 0x07FA comp_07e4  Dibujo compuesto de 4 piezas (dy, dx, dx girado, dibujo)
+D 0x07FA 0x07FF comp_07fa  Dibujo compuesto: el dibujo 0x266F y la lista de piezas 0x0804 (tantas como diga el objeto en +6)
+D 0x07FF 0x0804 comp_07ff  Dibujo compuesto: el dibujo 0x26A5 y la lista de piezas 0x0804 (tantas como diga el objeto en +6)
+D 0x0804 0x0813 piezas_0804  Lista de piezas (5 bytes: dy, dx, dx girado, dibujo) del compuesto 0x07FF
+D 0x0813 0x081A comp_0813  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x081A 0x0821 comp_081a  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x0821 0x0828 comp_0821  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x0828 0x082F comp_0828  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x082F 0x0836 comp_082f  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x0836 0x083D comp_0836  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x083D 0x0849 comp_083d  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0849 0x0855 comp_0849  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0855 0x0861 comp_0855  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0861 0x0866 comp_0861  Dibujo compuesto: el dibujo 0x2A23 y la lista de piezas 0x0866 (tantas como diga el objeto en +6)
+D 0x0866 0x087F piezas_0866  Lista de piezas (5 bytes: dy, dx, dx girado, dibujo) del compuesto 0x0861
+D 0x087F 0x0890 comp_087f  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x0890 0x08A1 comp_0890  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x08A1 0x08B2 comp_08a1  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x08B2 0x08C3 comp_08b2  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x08C3 0x08D9 comp_08c3  Dibujo compuesto de 4 piezas (dy, dx, dx girado, dibujo)
+D 0x08D9 0x08EF comp_08d9  Dibujo compuesto de 4 piezas (dy, dx, dx girado, dibujo)
+D 0x08EF 0x08F4 comp_08ef  Dibujo compuesto: el dibujo 0x2B18 y la lista de piezas 0x08F9 (tantas como diga el objeto en +6)
+D 0x08F4 0x08F9 comp_08f4  Dibujo compuesto: el dibujo 0x2B42 y la lista de piezas 0x08F9 (tantas como diga el objeto en +6)
+D 0x08F9 0x0917 piezas_08f9  Lista de piezas (5 bytes: dy, dx, dx girado, dibujo) del compuesto 0x08F4
+D 0x0917 0x0923 comp_0917  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0923 0x0934 comp_0923  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x0934 0x0945 comp_0934  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x0945 0x094C comp_0945  Dibujo compuesto de 1 piezas (dy, dx, dx girado, dibujo)
+D 0x094C 0x0958 comp_094c  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0958 0x0964 comp_0958  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0964 0x0969 comp_0964  Dibujo compuesto: el dibujo 0x305B y la lista de piezas 0x096E (tantas como diga el objeto en +6)
+D 0x0969 0x096E comp_0969  Dibujo compuesto: el dibujo 0x30D0 y la lista de piezas 0x096E (tantas como diga el objeto en +6)
+D 0x096E 0x0987 piezas_096e  Lista de piezas (5 bytes: dy, dx, dx girado, dibujo) del compuesto 0x0969
+D 0x0987 0x0993 comp_0987  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0993 0x09A4 comp_0993  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x09A4 0x09B5 comp_09a4  Dibujo compuesto de 3 piezas (dy, dx, dx girado, dibujo)
+D 0x09B5 0x09BA comp_09b5  Dibujo compuesto: el dibujo 0x32AB y la lista de piezas 0x09BA (tantas como diga el objeto en +6)
+D 0x09BA 0x09C4 piezas_09ba  Lista de piezas (5 bytes: dy, dx, dx girado, dibujo) del compuesto 0x09B5
+D 0x09C4 0x09D0 comp_09c4  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x09D0 0x09DC comp_09d0  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x09DC 0x09E8 comp_09dc  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x09E8 0x09F4 comp_09e8  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x09F4 0x0A00 comp_09f4  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0A00 0x0A0C comp_0a00  Dibujo compuesto de 2 piezas (dy, dx, dx girado, dibujo)
+D 0x0A0C 0x0ACE dib_0a0c  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x0ACE 0x0B90 dib_0ace  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x0B90 0x0C52 dib_0b90  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x0C52 0x0D14 dib_0c52  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x0D14 0x0DD6 dib_0d14  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x0DD6 0x0E98 dib_0dd6  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x0E98 0x0F5A dib_0e98  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x0F5A 0x101C dib_0f5a  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x101C 0x108E dib_101c  Dibujo de 56 x 8 puntos (8 filas de 14 bytes: mascara y dibujo de 4 puntos)
+D 0x108E 0x1100 dib_108e  Dibujo de 56 x 8 puntos (8 filas de 14 bytes: mascara y dibujo de 4 puntos)
+D 0x1100 0x11C2 dib_1100  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x11C2 0x127E dib_11c2  Dibujo de 124 x 6 puntos (6 filas de 31 bytes: mascara y dibujo de 4 puntos)
+D 0x127E 0x1328 dib_127e  Dibujo de 112 x 6 puntos (6 filas de 28 bytes: mascara y dibujo de 4 puntos)
+D 0x1328 0x13D2 dib_1328  Dibujo de 112 x 6 puntos (6 filas de 28 bytes: mascara y dibujo de 4 puntos)
+D 0x13D2 0x1494 dib_13d2  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x1494 0x1556 dib_1494  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x1556 0x1618 dib_1556  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x1618 0x16DA dib_1618  Dibujo de 128 x 6 puntos (6 filas de 32 bytes: mascara y dibujo de 4 puntos)
+D 0x16DA 0x1766 dib_16da  Dibujo de 92 x 6 puntos (6 filas de 23 bytes: mascara y dibujo de 4 puntos)
+D 0x1766 0x17B6 dib_1766  Dibujo de 52 x 6 puntos (6 filas de 13 bytes: mascara y dibujo de 4 puntos)
+D 0x17B6 0x17E8 dib_17b6  Dibujo de 48 x 4 puntos (4 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x17E8 0x180E dib_17e8  Dibujo de 48 x 3 puntos (3 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x180E 0x1850 dib_180e  Dibujo de 32 x 8 puntos (8 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x1850 0x1870 dib_1850  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x1870 0x1890 dib_1870  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x1890 0x18B0 dib_1890  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x18B0 0x18D0 dib_18b0  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x18D0 0x18F0 dib_18d0  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x18F0 0x1910 dib_18f0  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x1910 0x1930 dib_1910  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x1930 0x1950 dib_1930  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x1950 0x198E dib_1950  Dibujo de 48 x 5 puntos (5 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x198E 0x19CC dib_198e  Dibujo de 48 x 5 puntos (5 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x19CC 0x1A0A dib_19cc  Dibujo de 48 x 5 puntos (5 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x1A0A 0x1A24 dib_1a0a  Dibujo de 48 x 2 puntos (2 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x1A24 0x1A3E dib_1a24  Dibujo de 48 x 2 puntos (2 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x1A3E 0x1A8C dib_1a3e  Dibujo de 76 x 4 puntos (4 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x1A8C 0x1ADA dib_1a8c  Dibujo de 76 x 4 puntos (4 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x1ADA 0x1B28 dib_1ada  Dibujo de 76 x 4 puntos (4 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x1B28 0x1B76 dib_1b28  Dibujo de 76 x 4 puntos (4 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x1B76 0x1B84 dib_1b76  Dibujo de 24 x 2 puntos (2 filas de 6 bytes: mascara y dibujo de 4 puntos)
+D 0x1B84 0x1B92 dib_1b84  Dibujo de 24 x 2 puntos (2 filas de 6 bytes: mascara y dibujo de 4 puntos)
+D 0x1B92 0x1BA0 dib_1b92  Dibujo de 24 x 2 puntos (2 filas de 6 bytes: mascara y dibujo de 4 puntos)
+D 0x1BA0 0x1BC6 dib_1ba0  Dibujo de 48 x 3 puntos (3 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x1BC6 0x1BEC dib_1bc6  Dibujo de 48 x 3 puntos (3 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x1BEC 0x1C46 dib_1bec  Dibujo de 44 x 8 puntos (8 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x1C46 0x1CA0 dib_1c46  Dibujo de 44 x 8 puntos (8 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x1CA0 0x1D2A dib_1ca0  Dibujo de 68 x 8 puntos (8 filas de 17 bytes: mascara y dibujo de 4 puntos)
+D 0x1D2A 0x1DB0 dib_1d2a  Dibujo de 88 x 6 puntos (6 filas de 22 bytes: mascara y dibujo de 4 puntos)
+D 0x1DB0 0x1E54 dib_1db0  Dibujo de 108 x 6 puntos (6 filas de 27 bytes: mascara y dibujo de 4 puntos)
+D 0x1E54 0x1E72 dib_1e54  Dibujo de 28 x 4 puntos (4 filas de 7 bytes: mascara y dibujo de 4 puntos)
+D 0x1E72 0x1F14 dib_1e72  Dibujo de 80 x 8 puntos (8 filas de 20 bytes: mascara y dibujo de 4 puntos)
+D 0x1F14 0x1FB6 dib_1f14  Dibujo de 80 x 8 puntos (8 filas de 20 bytes: mascara y dibujo de 4 puntos)
+D 0x1FB6 0x2017 dib_1fb6  Dibujo de 76 x 5 puntos (5 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x2017 0x2078 dib_2017  Dibujo de 76 x 5 puntos (5 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x2078 0x20D9 dib_2078  Dibujo de 76 x 5 puntos (5 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x20D9 0x210B dib_20d9  Dibujo de 48 x 4 puntos (4 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x210B 0x213D dib_210b  Dibujo de 48 x 4 puntos (4 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x213D 0x2166 dib_213d  Dibujo de 52 x 3 puntos (3 filas de 13 bytes: mascara y dibujo de 4 puntos)
+D 0x2166 0x218F dib_2166  Dibujo de 52 x 3 puntos (3 filas de 13 bytes: mascara y dibujo de 4 puntos)
+D 0x218F 0x21B5 dib_218f  Dibujo de 36 x 4 puntos (4 filas de 9 bytes: mascara y dibujo de 4 puntos)
+D 0x21B5 0x21DB dib_21b5  Dibujo de 36 x 4 puntos (4 filas de 9 bytes: mascara y dibujo de 4 puntos)
+D 0x21DB 0x21FD dib_21db  Dibujo de 32 x 4 puntos (4 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x21FD 0x221F dib_21fd  Dibujo de 32 x 4 puntos (4 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x221F 0x2259 dib_221f  Dibujo de 56 x 4 puntos (4 filas de 14 bytes: mascara y dibujo de 4 puntos)
+D 0x2259 0x2293 dib_2259  Dibujo de 56 x 4 puntos (4 filas de 14 bytes: mascara y dibujo de 4 puntos)
+D 0x2293 0x22AD dib_2293  Dibujo de 48 x 2 puntos (2 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x22AD 0x2321 dib_22ad  Dibujo de 76 x 6 puntos (6 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x2321 0x2395 dib_2321  Dibujo de 76 x 6 puntos (6 filas de 19 bytes: mascara y dibujo de 4 puntos)
+D 0x2395 0x23C3 dib_2395  Dibujo de 44 x 4 puntos (4 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x23C3 0x2429 dib_23c3  Dibujo de 80 x 5 puntos (5 filas de 20 bytes: mascara y dibujo de 4 puntos)
+D 0x2429 0x248F dib_2429  Dibujo de 80 x 5 puntos (5 filas de 20 bytes: mascara y dibujo de 4 puntos)
+D 0x248F 0x24F5 dib_248f  Dibujo de 80 x 5 puntos (5 filas de 20 bytes: mascara y dibujo de 4 puntos)
+D 0x24F5 0x2598 dib_24f5  Dibujo de 92 x 7 puntos (7 filas de 23 bytes: mascara y dibujo de 4 puntos)
+D 0x2598 0x263B dib_2598  Dibujo de 92 x 7 puntos (7 filas de 23 bytes: mascara y dibujo de 4 puntos)
+D 0x263B 0x264D dib_263b  Dibujo de 32 x 2 puntos (2 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x264D 0x266F dib_264d  Dibujo de 64 x 2 puntos (2 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x266F 0x26A5 dib_266f  Dibujo de 52 x 4 puntos (4 filas de 13 bytes: mascara y dibujo de 4 puntos)
+D 0x26A5 0x26D7 dib_26a5  Dibujo de 48 x 4 puntos (4 filas de 12 bytes: mascara y dibujo de 4 puntos)
+D 0x26D7 0x2700 dib_26d7  Dibujo de 52 x 3 puntos (3 filas de 13 bytes: mascara y dibujo de 4 puntos)
+D 0x2700 0x2724 dib_2700  Dibujo de 68 x 2 puntos (2 filas de 17 bytes: mascara y dibujo de 4 puntos)
+D 0x2724 0x2750 dib_2724  Dibujo de 84 x 2 puntos (2 filas de 21 bytes: mascara y dibujo de 4 puntos)
+D 0x2750 0x2784 dib_2750  Dibujo de 100 x 2 puntos (2 filas de 25 bytes: mascara y dibujo de 4 puntos)
+D 0x2784 0x27DB dib_2784  Dibujo de 68 x 5 puntos (5 filas de 17 bytes: mascara y dibujo de 4 puntos)
+D 0x27DB 0x289A dib_27db  Dibujo de 108 x 7 puntos (7 filas de 27 bytes: mascara y dibujo de 4 puntos)
+D 0x289A 0x2975 dib_289a  Dibujo de 124 x 7 puntos (7 filas de 31 bytes: mascara y dibujo de 4 puntos)
+D 0x2975 0x29AF dib_2975  Dibujo de 32 x 7 puntos (7 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x29AF 0x29E9 dib_29af  Dibujo de 32 x 7 puntos (7 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x29E9 0x2A23 dib_29e9  Dibujo de 32 x 7 puntos (7 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x2A23 0x2A33 dib_2a23  Dibujo de 28 x 2 puntos (2 filas de 7 bytes: mascara y dibujo de 4 puntos)
+D 0x2A33 0x2A49 dib_2a33  Dibujo de 20 x 4 puntos (4 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x2A49 0x2A67 dib_2a49  Dibujo de 56 x 2 puntos (2 filas de 14 bytes: mascara y dibujo de 4 puntos)
+D 0x2A67 0x2A90 dib_2a67  Dibujo de 52 x 3 puntos (3 filas de 13 bytes: mascara y dibujo de 4 puntos)
+D 0x2A90 0x2AD6 dib_2a90  Dibujo de 68 x 4 puntos (4 filas de 17 bytes: mascara y dibujo de 4 puntos)
+D 0x2AD6 0x2AEC dib_2ad6  Dibujo de 20 x 4 puntos (4 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x2AEC 0x2B02 dib_2aec  Dibujo de 20 x 4 puntos (4 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x2B02 0x2B18 dib_2b02  Dibujo de 40 x 2 puntos (2 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x2B18 0x2B42 dib_2b18  Dibujo de 40 x 4 puntos (4 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x2B42 0x2B6C dib_2b42  Dibujo de 40 x 4 puntos (4 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x2B6C 0x2B82 dib_2b6c  Dibujo de 20 x 4 puntos (4 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x2B82 0x2BAC dib_2b82  Dibujo de 40 x 4 puntos (4 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x2BAC 0x2BD6 dib_2bac  Dibujo de 40 x 4 puntos (4 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x2BD6 0x2BF6 dib_2bd6  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x2BF6 0x2C16 dib_2bf6  Dibujo de 40 x 3 puntos (3 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x2C16 0x2C26 dib_2c16  Dibujo de 28 x 2 puntos (2 filas de 7 bytes: mascara y dibujo de 4 puntos)
+D 0x2C26 0x2C32 dib_2c26  Dibujo de 20 x 2 puntos (2 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x2C32 0x2CB6 dib_2c32  Dibujo de 104 x 5 puntos (5 filas de 26 bytes: mascara y dibujo de 4 puntos)
+D 0x2CB6 0x2D4E dib_2cb6  Dibujo de 120 x 5 puntos (5 filas de 30 bytes: mascara y dibujo de 4 puntos)
+D 0x2D4E 0x2DB4 dib_2d4e  Dibujo de 80 x 5 puntos (5 filas de 20 bytes: mascara y dibujo de 4 puntos)
+D 0x2DB4 0x2E1A dib_2db4  Dibujo de 80 x 5 puntos (5 filas de 20 bytes: mascara y dibujo de 4 puntos)
+D 0x2E1A 0x2E9C dib_2e1a  Dibujo de 64 x 8 puntos (8 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x2E9C 0x2F1E dib_2e9c  Dibujo de 64 x 8 puntos (8 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x2F1E 0x2F30 dib_2f1e  Dibujo de 32 x 2 puntos (2 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x2F30 0x2F6A dib_2f30  Dibujo de 56 x 4 puntos (4 filas de 14 bytes: mascara y dibujo de 4 puntos)
+D 0x2F6A 0x2F7C dib_2f6a  Dibujo de 32 x 2 puntos (2 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x2F7C 0x2F8A dib_2f7c  Dibujo de 24 x 2 puntos (2 filas de 6 bytes: mascara y dibujo de 4 puntos)
+D 0x2F8A 0x2FE0 dib_2f8a  Dibujo de 84 x 4 puntos (4 filas de 21 bytes: mascara y dibujo de 4 puntos)
+D 0x2FE0 0x302A dib_2fe0  Dibujo de 72 x 4 puntos (4 filas de 18 bytes: mascara y dibujo de 4 puntos)
+D 0x302A 0x303E dib_302a  Dibujo de 36 x 2 puntos (2 filas de 9 bytes: mascara y dibujo de 4 puntos)
+D 0x303E 0x305B dib_303e  Dibujo de 36 x 3 puntos (3 filas de 9 bytes: mascara y dibujo de 4 puntos)
+D 0x305B 0x30D0 dib_305b  Dibujo de 92 x 5 puntos (5 filas de 23 bytes: mascara y dibujo de 4 puntos)
+D 0x30D0 0x3145 dib_30d0  Dibujo de 92 x 5 puntos (5 filas de 23 bytes: mascara y dibujo de 4 puntos)
+D 0x3145 0x3157 dib_3145  Dibujo de 64 x 1 puntos (1 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x3157 0x3195 dib_3157  Dibujo de 60 x 4 puntos (4 filas de 15 bytes: mascara y dibujo de 4 puntos)
+D 0x3195 0x31D3 dib_3195  Dibujo de 60 x 4 puntos (4 filas de 15 bytes: mascara y dibujo de 4 puntos)
+D 0x31D3 0x31FD dib_31d3  Dibujo de 32 x 5 puntos (5 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x31FD 0x322F dib_31fd  Dibujo de 32 x 6 puntos (6 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x322F 0x324F dib_322f  Dibujo de 20 x 6 puntos (6 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x324F 0x3279 dib_324f  Dibujo de 32 x 5 puntos (5 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x3279 0x32AB dib_3279  Dibujo de 32 x 6 puntos (6 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x32AB 0x32C1 dib_32ab  Dibujo de 40 x 2 puntos (2 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x32C1 0x32D3 dib_32c1  Dibujo de 32 x 2 puntos (2 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x32D3 0x331D dib_32d3  Dibujo de 72 x 4 puntos (4 filas de 18 bytes: mascara y dibujo de 4 puntos)
+D 0x331D 0x3340 dib_331d  Dibujo de 44 x 3 puntos (3 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x3340 0x3363 dib_3340  Dibujo de 44 x 3 puntos (3 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x3363 0x3425 dib_3363  Dibujo de 64 x 12 puntos (12 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x3425 0x3431 dib_3425  Dibujo de 20 x 2 puntos (2 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x3431 0x344B dib_3431  Dibujo de 32 x 3 puntos (3 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x344B 0x347D dib_344b  Dibujo de 64 x 3 puntos (3 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x347D 0x3495 dib_347d  Dibujo de 44 x 2 puntos (2 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x3495 0x34A1 dib_3495  Dibujo de 20 x 2 puntos (2 filas de 5 bytes: mascara y dibujo de 4 puntos)
+D 0x34A1 0x34BB dib_34a1  Dibujo de 32 x 3 puntos (3 filas de 8 bytes: mascara y dibujo de 4 puntos)
+D 0x34BB 0x34ED dib_34bb  Dibujo de 64 x 3 puntos (3 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x34ED 0x3505 dib_34ed  Dibujo de 44 x 2 puntos (2 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x3505 0x350A dib_3505  Dibujo de 12 x 1 puntos (1 filas de 3 bytes: mascara y dibujo de 4 puntos)
+D 0x350A 0x352D dib_350a  Dibujo de 44 x 3 puntos (3 filas de 11 bytes: mascara y dibujo de 4 puntos)
+D 0x352D 0x35DF dib_352d  Dibujo de 88 x 8 puntos (8 filas de 22 bytes: mascara y dibujo de 4 puntos)
+D 0x35DF 0x3621 dib_35df  Dibujo de 64 x 4 puntos (4 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x3621 0x3663 dib_3621  Dibujo de 64 x 4 puntos (4 filas de 16 bytes: mascara y dibujo de 4 puntos)
+D 0x3663 0x36A1 dib_3663  Dibujo de 40 x 6 puntos (6 filas de 10 bytes: mascara y dibujo de 4 puntos)
+D 0x36A1 0x36A4 dib_36a1  Dibujo de 4 x 1 puntos (1 filas de 1 bytes: mascara y dibujo de 4 puntos)
+D 0x4418 0x4420 bit_de_columna  El bit de cada columna en el byte de variantes (0x80 ... 0x01)
+D 0x450C 0x46AC filas_vram  La direccion en la VRAM de cada fila de puntos de la pantalla (192 palabras)
+D 0x46AC 0x47AC volteo  Cada byte con sus dos mitades de 4 puntos dadas la vuelta: la usa 0x404E con el byte como desplazamiento de (ix+d) desde 0x472C, de -128 a +127
+D 0x47AC 0x47AE media_col  0x47AC: 0xFF si el dibujo cae en media columna impar (y 0x47AD sin uso)
+D 0x57D7 0x67D7 mapa  El nivel: 8 filas de 0x200 bloques de 16 x 16 puntos (el bloque, de 0x67D7)
+D 0x67D7 0x6BD7 bloques  Los 256 bloques: 4 caracteres de 0x856C (arriba izquierda, arriba derecha, abajo izquierda, abajo derecha)
+D 0x6BD7 0x6DAB bloques_variante  Los 117 bloques que se usan en las columnas con la variante puesta (el bloque + 256)
+D 0x6DAB 0x6FAB variantes  Las variantes del mapa: un bit por bloque (8 filas de 0x40 bytes)
+D 0x6FAB 0x7024 decorados  Los 24 decorados fijos (Y, X de 16 bits, alto, ancho) que se repintan encima del fondo; 0xFF acaba
+D 0x7024 0x70D0 texto_letrero  El letrero de la presentacion: PULSA ENTER PARA COMENZAR JUEGO, PULSA BS PARA COMENZAR DEMO, y las teclas (Q A O P, SPC DISPARO, ENTER y TAB MAZA, BS ABANDONAR, STOP PARADA)
+D 0x79BD 0x7B76 descriptores  Los 63 tipos de objeto, 7 bytes: marca (0xFF siempre activo, 0 solo en pantalla, n margen), manejador de cada cuadro, de arranque y tabla de estados
+D 0x7B76 0x7C0A estados  Las tablas de estados: una palabra por estado (el 1 primero)
+D 0x7C0A 0x7C1B teclas_juego  Las 8 teclas del juego (mascara y fila): BS, STOP, ENTER, espacio, P, O, A, Q
+D 0x7C1B 0x7C3B puntos_control  Los puntos de control: X del fondo, Y, bandas y numero (5 bytes); 0xFFFF acaba
+D 0x7C3B 0x7CB9 tamanos  Alto y ancho de cada tipo de objeto, para los choques (el del jugador cambia al agacharse)
+D 0x7CB9 0x7E06 objetos_nivel  Los 83 objetos del nivel: tipo, Y y X de 16 bits; 0xFF acaba
+D 0x7E06 0x7E67 texto_final  El letrero del final de la parte 1: AEROMOTO M 6147 IX LOCALIZADA. PROXIMO OBJETIVO: DESTRUIR JEFE MUTANTE Y LOCALIZAR CIENTIFICOS
+D 0x7E67 0x7E80 movimientos  Los movimientos del jugador sin disparo: direccion pulsada y rutina; 0xFF acaba
+D 0x7E80 0x7E9C disparos  Los disparos del jugador segun la direccion: direccion y rutina; 0xFF acaba
+D 0x7E9C 0x7EA1 anim_7e9c  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa jugador_derecha
+D 0x7EA1 0x7EA6 anim_7ea1  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa jugador_izquierda
+D 0x7EA6 0x7EB1 anim_7ea6  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_salta_7ea6
+D 0x7EB1 0x7EBC anim_7eb1  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa jugador_salta
+D 0x7EBC 0x7EC7 anim_7ebc  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_salta_2_7ebc
+D 0x7EC7 0x7ECC anim_7ec7  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_cae_salto_7ec7
+D 0x7ECC 0x7ED1 anim_7ecc  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_cae_7ecc
+D 0x7ED1 0x7ED4 anim_7ed1  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_agachado_7ed1
+D 0x7ED4 0x7ED7 anim_7ed4  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_agachado_7ed1
+D 0x7ED7 0x7EDC anim_7ed7  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_sube_borde_7ed7
+D 0x7EDC 0x7EE1 anim_7edc  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_sube_borde_7ed7
+D 0x7EE1 0x7EE4 anim_7ee1  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_tocado_7ee1
+D 0x7EE4 0x7EE9 anim_7ee4  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_colgado_7ee4
+D 0x7EE9 0x7EEE anim_7ee9  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_lanza_7ee9, jugador_especial
+D 0x7EEE 0x7EF1 anim_7eee  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_espera_7eee
+D 0x7EF1 0x7F0B anim_7ef1  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_golpe_7ef1
+D 0x7F0B 0x7F16 anim_7f0b  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_muere_al_caer_7f0b
+D 0x7F16 0x7F30 anim_7f16  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_muere_vacio_7f16
+D 0x7F30 0x7F3B anim_7f30  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_jugador_muere_vacio_7f30
+D 0x7F3B 0x7F40 anim_7f3b  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa agachado_derecha
+D 0x7F40 0x7F45 anim_7f40  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa agachado_izquierda
+D 0x7F45 0x7F4B obj_7f45  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa jugador_lanza
+D 0x7F4B 0x7F51 obj_7f4b  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa jugador_lanza
+D 0x7F51 0x7F56 anim_7f51  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_visor_objeto_7f51
+D 0x7F56 0x7F5B anim_7f56  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_visor_objeto_7f51
+D 0x7F5B 0x7F7F tiros  Los 6 tiros del jugador (6 bytes: dy, dx, vy, vx, tipo, dibujo): derecha, izquierda, arriba-derecha, arriba-izquierda, abajo-derecha y abajo-izquierda
+D 0x7F7F 0x7F82 anim_7f7f  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa arranque_tipo_2
+D 0x7F82 0x7F85 anim_7f82  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa lanzador
+D 0x7F85 0x7F8B obj_7f85  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa lanzador
+D 0x7F8B 0x7F90 anim_7f8b  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_y_pasa_7f8b
+D 0x7F90 0x7F95 anim_7f90  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_y_vuelve_7f90
+D 0x7F95 0x7F9B obj_7f95  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa e_golpea_7845
+D 0x7F9B 0x7FA1 obj_7f9b  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa e_golpea_7845
+D 0x7FA1 0x7FA6 anim_7fa1  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_vuela_hasta_chocar_7fa1
+D 0x7FA6 0x7FA9 anim_7fa6  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_baja_c_7fa6, e_sube_c_7fa6
+D 0x7FA9 0x7FAF obj_7fa9  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa suelta_7fa9
+D 0x7FAF 0x7FBD anim_7faf  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_hacia_7faf
+D 0x7FBD 0x7FC0 anim_7fbd  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anima_7fbd
+D 0x7FC0 0x7FC3 anim_7fc0  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anima_7fc0
+D 0x7FC3 0x7FC6 anim_7fc3  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anima_7fc3
+D 0x7FC6 0x7FC9 anim_7fc6  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anima_7fc6
+D 0x7FC9 0x7FCC anim_7fc9  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anima_7fc9
+D 0x7FCC 0x7FCF anim_7fcc  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa animacion_7fcc
+D 0x7FCF 0x7FD4 anim_7fcf  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_y_pasa_7fcf
+D 0x7FD4 0x7FD9 anim_7fd4  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_y_vuelve_7fd4
+D 0x7FD9 0x7FDF obj_7fd9  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa e_golpea_78ac
+D 0x7FDF 0x7FE5 obj_7fdf  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa e_golpea_78ac
+D 0x7FE5 0x7FEA anim_7fe5  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_avanza_3_7fe5
+D 0x7FEA 0x7FEF anim_7fea  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_cuenta_7fea
+D 0x7FEF 0x7FF5 pasos_sube  Los pasos (dy, dx) del objeto que sube en tres saltos (0x5535)
+D 0x7FF5 0x7FFB obj_7ff5  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa cursor, visor_llega
+D 0x7FFB 0x8001 obj_7ffb  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa sube_tres
+D 0x8001 0x800C anim_8001  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_salta_hacia_8001, e_salto_y_cero_8001, e_salto_y_cero_8001_78f3
+D 0x800C 0x8011 anim_800c  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_solo_anima_800c, salta_o_tira
+D 0x8011 0x8017 obj_8011  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa salta_o_tira
+D 0x8017 0x801D obj_8017  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa salta_o_tira
+D 0x801D 0x8031 anim_801d  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa corre_y_gira, e_anima_y_pasa_801d, e_tira_si_cerca_801d
+D 0x8031 0x8038 anim_8031  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_vuela_cuenta_8031
+D 0x8038 0x803E obj_8038  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa tira_si_cerca
+D 0x803E 0x8044 obj_803e  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa tira_si_cerca
+D 0x8044 0x8049 anim_8044  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa rebota_1f
+D 0x8049 0x804F obj_8049  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa corre_y_gira
+D 0x804F 0x805A anim_804f  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anda_804f
+D 0x805A 0x805F anim_805a  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_y_pasa_805a
+D 0x805F 0x8065 obj_805f  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa e_tira_lado_791e
+D 0x8065 0x806B obj_8065  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa e_tira_lado_791e
+D 0x806B 0x8070 anim_806b  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa avanza_2
+D 0x8070 0x8075 anim_8070  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_sube_baja_8070
+D 0x8075 0x807B obj_8075  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa lanzador_azar
+D 0x807B 0x808C anim_807b  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa acecha
+D 0x808C 0x8093 anim_808c  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_choca_y_gira_808c, e_gira_si_choca_808c
+D 0x8093 0x8098 anim_8093  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_atrapa_8093, e_baja_5_8093, e_sube_5_8093
+D 0x8098 0x809D anim_8098  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa tira_cada_10
+D 0x809D 0x80A3 obj_809d  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa tira_cada_10
+D 0x80A3 0x80AE anim_80a3  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anda_80a3, e_sube_y_cambia_80a3
+D 0x80AE 0x80B3 anim_80ae  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_suelta_80b8_80ae
+D 0x80B3 0x80B8 anim_80b3  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anima_y_esconde_80b3
+D 0x80B8 0x80BE obj_80b8  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa anima_suelta_80b8
+D 0x80BE 0x80C4 obj_80be  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa suelta_80be
+D 0x80C4 0x80D2 anim_80c4  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anda_80c4
+D 0x80D2 0x80D8 obj_80d2  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa suelta_80d2
+D 0x80D8 0x80E6 anim_80d8  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa anda_80d8
+D 0x80E6 0x80F1 anim_80e6  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_salto_y_cero_80e6
+D 0x80F1 0x80F6 anim_80f1  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_se_gira_al_jugador_80f1
+D 0x80F6 0x8126 objetos_pres  Los 8 objetos de la presentacion (6 bytes, como los que se sueltan)
+D 0x8126 0x812C obj_8126  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa tira_cada_20
+D 0x812C 0x8131 anim_812c  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa rebota_al_azar
+D 0x8131 0x8137 obj_8131  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa anda_y_tira
+D 0x8137 0x813A anim_8137  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_estalla_8137
+D 0x813A 0x8140 obj_813a  Objeto que se suelta (dy, dx, vy, vx, tipo y dibujo): la usa estalla
+D 0x8140 0x8148 trozos_vel  Las velocidades (dy, dx) de los 4 trozos de lo que estalla (0x51AE)
+D 0x8148 0x8156 anim_8148  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_borra_81c4
+D 0x8156 0x8164 anim_8156  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_suelta_8156
+D 0x8164 0x8169 anim_8164  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_sube_y_baja_8164
+D 0x8169 0x8177 anim_8169  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_suelta_3_8169
+D 0x8177 0x8182 anim_8177  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_borra_8177
+D 0x8182 0x8196 anim_8182  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_sigue_8182, e_sube_y_baja_8182
+D 0x8196 0x81A4 anim_8196  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_sigue_8196, e_vuela_y_borra_8196
+D 0x81A4 0x81AF anim_81a4  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_sigue_81a4, e_vuela_hacia_81a4
+D 0x81AF 0x81B6 anim_81af  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_vuela_y_tira_81af
+D 0x81B6 0x81C4 anim_81b6  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_tira_81b6
+D 0x81C4 0x81D5 anim_81c4  Animacion (velocidad, dibujos por lado y tramos de movimiento): la usa e_anda_y_borra_81c4
+D 0x81D5 0x822F grupos  Los 9 grupos de objetos que sueltan los generadores (10 bytes: cuantos, separacion, fichas, objeto)
+D 0x822F 0x823C teclas_charly  El truco: C, H, A, R, L, Y (mascara y fila)
+D 0x823C 0x8245 teclas_egos  El truco: E, G, O, S (mascara y fila)
+D 0x8245 0x8265 columnas_choque  Los bloques de choque de cada tramo de 128 puntos del nivel: 16 palabras
+D 0x8265 0x826E choque_8265  Los 4 bloques de choque del tramo (palabras)
+D 0x826E 0x8275 choque_826e  Los 3 bloques de choque del tramo (palabras)
+D 0x8275 0x8280 choque_8275  Los 5 bloques de choque del tramo (palabras)
+D 0x8280 0x828D choque_8280  Los 6 bloques de choque del tramo (palabras)
+D 0x828D 0x829C choque_828d  Los 7 bloques de choque del tramo (palabras)
+D 0x829C 0x82B3 choque_829c  Los 11 bloques de choque del tramo (palabras)
+D 0x82B3 0x82CA choque_82b3  Los 11 bloques de choque del tramo (palabras)
+D 0x82CA 0x82E1 choque_82ca  Los 11 bloques de choque del tramo (palabras)
+D 0x82E1 0x82F6 choque_82e1  Los 10 bloques de choque del tramo (palabras)
+D 0x82F6 0x82FF choque_82f6  Los 4 bloques de choque del tramo (palabras)
+D 0x82FF 0x830C choque_82ff  Los 6 bloques de choque del tramo (palabras)
+D 0x830C 0x8317 choque_830c  Los 5 bloques de choque del tramo (palabras)
+D 0x8317 0x8320 choque_8317  Los 4 bloques de choque del tramo (palabras)
+D 0x8320 0x8331 choque_8320  Los 8 bloques de choque del tramo (palabras)
+D 0x8331 0x8340 choque_8331  Los 7 bloques de choque del tramo (palabras)
+D 0x8340 0x8351 choque_8340  Los 8 bloques de choque del tramo (palabras)
+D 0x8351 0x856C bloques_choque  Los 77 bloques de choque: X izquierda y derecha (16 bits), Y de arriba y de abajo, y su clase (0x40 suelo, 0x80 techo, 0x10/0x20 lados; bits 0-3: 1 mortal)
+D 0x856C 0x8D6D caracteres  Los 256 caracteres del fondo (8 bytes cada uno); el 0 es el blanco
+D 0x94D5 0x9645 letras_titulo  Las letras del titulo grande (8 bytes, desde '0')
+D 0x9645 0x97B5 colores_titulo  Los colores de las letras del titulo (8 bytes)
+D 0x97B5 0x9805 cifras  Las cifras 0-9 de los textos (8 bytes)
+D 0x9805 0x98D5 letras  Las letras A-Z de los textos (8 bytes)
+D 0x98D5 0x996F texto_titulo  El titulo grande: 11 filas de 14 letras de 0x94D5 (MUTAN ZONE y el rotulo)
+D 0x996F 0x997D texto_tiempo  0xFF, fila 0, columna 0x12, 'TIEMPO 120' y 0: el texto del minijuego
+D 0x997D 0x998A objetos_presentacion_l  Los objetos de la presentacion (tipo, Y, X): el cursor y dos mas
+D 0x998A 0x9990 anims_presentacion  Dos animaciones de la presentacion (0x998A y 0x998D)
+D 0xA05E 0xA07C ordenes_musica  Las 15 ordenes del interprete de musica (0x00, 0x02 ... 0x1C)
+D 0xA07C 0xA07D env_vacia  La envolvente vacia (0x80): la que tiene un canal recien preparado
+D 0xA441 0xA45C guion_a441  Guion de musica o efecto de 0xA441 (ordenes del interprete 0xA2B7)
+D 0xA45C 0xA45E env_a45c  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA45E 0xA460 env_a45e  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA460 0xA475 guion_a460  Guion de musica o efecto de 0xA460 (ordenes del interprete 0xA2B7)
+D 0xA475 0xA477 env_a475  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA477 0xA4AC guion_a477  Guion de musica o efecto de 0xA477 (ordenes del interprete 0xA2B7)
+D 0xA4AC 0xA543 guion_a4ac  Guion de musica o efecto de 0xA4AC (ordenes del interprete 0xA2B7)
+D 0xA543 0xA6C3 guion_a543  Guion de musica o efecto de 0xA543 (ordenes del interprete 0xA2B7)
+D 0xA6C3 0xA6C5 env_a6c3  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA6C5 0xA6CC env_a6c5  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA6CC 0xA746 guion_a6cc  Guion de musica o efecto de 0xA6CC (ordenes del interprete 0xA2B7)
+D 0xA746 0xA747 guion_a746  Guion de musica o efecto de 0xA746 (ordenes del interprete 0xA2B7)
+D 0xA747 0xA749 env_a747  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA749 0xA74B env_a749  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA74B 0xA74D env_a74b  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA74D 0xA75D guion_a74d  Guion de musica o efecto de 0xA74D (ordenes del interprete 0xA2B7)
+D 0xA75D 0xA767 env_a75d  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA767 0xA777 guion_a767  Guion de musica o efecto de 0xA767 (ordenes del interprete 0xA2B7)
+D 0xA777 0xA78C guion_a777  Guion de musica o efecto de 0xA777 (ordenes del interprete 0xA2B7)
+D 0xA78C 0xA78F env_a78c  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA78F 0xA791 env_a78f  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA791 0xA7A1 guion_a791  Guion de musica o efecto de 0xA791 (ordenes del interprete 0xA2B7)
+D 0xA7A1 0xA7A4 env_a7a1  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA7A4 0xA7A7 env_a7a4  Envolvente: pasos con signo; 0x80 vuelve al principio, 0x81 acaba
+D 0xA7A7 0xAB0D ram  Las variables y las fichas de objetos (0xA7A7-0xAB5D): en la cinta, relleno de 0xFF; el juego lo borra al arrancar
+D 0xAB0D 0xAF0D dibujos_marcador  Los dibujos del tercio de abajo de la pantalla (el marcador), 0x400 bytes que van a la VRAM 0x1400 antes de que esta memoria pase a ser fichas y bufer
+D 0xAF0D 0xB30D colores_marcador  Los colores del marcador (VRAM 0x3400)
+D 0xB30D 0xB76D dibujos_marco  Los dibujos de los caracteres del marco (desde '0', 8 bytes)
+D 0xB76D 0xBBCD colores_marco  Los colores de los caracteres del marco
+D 0xBBCD 0xBBCF tamano_marco  0x20 y 0x14: el ancho y el alto del mapa del marco (el codigo los pone a mano)
+D 0xBBCF 0xBE4F mapa_marco  El mapa del marco: 20 filas de 32 caracteres ('0' + numero; por debajo de '0', nada)
+D 0xBE4F 0xBFFF relleno_final  Relleno de 0xFF hasta el final del bloque (es el bufer de la zona de juego)
+F 0x0499 w8
+F 0x0527 w8
+F 0x053B w8
+F 0x054D w8
+F 0x054F w8
+F 0x0553 w8
+F 0x055B w8
+F 0x056B w8
+F 0x057F w8
+F 0x0587 w8
+F 0x058F w8
+F 0x0593 w8
+F 0x059B w8
+F 0x05A3 w8
+F 0x05A7 w8
+F 0x05AB w8
+F 0x05B9 w8
+F 0x05C3 w8
+F 0x05C9 w8
+F 0x05CF w8
+F 0x05D5 w8
+F 0x05D9 w8
+F 0x05EB w8
+F 0x05FD w8
+F 0x0621 w8
+F 0x0625 w8
+F 0x0639 w8
+F 0x063D w8
+F 0x063F w8
+F 0x0647 w8
+F 0x064F w8
+F 0x065F w8
+F 0x0667 w8
+F 0x066F w8
+F 0x0673 w8
+F 0x0675 w8
+F 0x067D w8
+F 0x0685 w8
+F 0x06A1 w8
+F 0x06A3 w8
+F 0x06A7 w8
+F 0x06B7 w8
+F 0x06B9 w8
+F 0x06C1 w8
+F 0x06C3 w8
+F 0x06CB w8
+F 0x06D3 w8
+F 0x06D5 w8
+F 0x06DD w8
+F 0x06E1 w8
+F 0x06E9 w8
+F 0x06ED 3,3,3,3,1,w2,3
+F 0x070F 2,5
+F 0x0716 2,5
+F 0x071D 2,5
+F 0x0729 2,5
+F 0x0735 2,5
+F 0x0741 2,5
+F 0x0748 2,5
+F 0x0759 5
+F 0x077C 2,5
+F 0x0783 2,5
+F 0x078A 2,5
+F 0x079B 2,5
+F 0x07B1 2,5
+F 0x07BD 2,5
+F 0x07CE 2,5
+F 0x07E4 2,5
+F 0x0804 5
+F 0x0813 2,5
+F 0x081A 2,5
+F 0x0821 2,5
+F 0x0828 2,5
+F 0x082F 2,5
+F 0x0836 2,5
+F 0x083D 2,5
+F 0x0849 2,5
+F 0x0855 2,5
+F 0x0866 5
+F 0x087F 2,5
+F 0x0890 2,5
+F 0x08A1 2,5
+F 0x08B2 2,5
+F 0x08C3 2,5
+F 0x08D9 2,5
+F 0x08F9 5
+F 0x0917 2,5
+F 0x0923 2,5
+F 0x0934 2,5
+F 0x0945 2,5
+F 0x094C 2,5
+F 0x0958 2,5
+F 0x096E 5
+F 0x0987 2,5
+F 0x0993 2,5
+F 0x09A4 2,5
+F 0x09BA 5
+F 0x09C4 2,5
+F 0x09D0 2,5
+F 0x09DC 2,5
+F 0x09E8 2,5
+F 0x09F4 2,5
+F 0x0A00 2,5
+F 0x0A0C 2,32
+F 0x0ACE 2,32
+F 0x0B90 2,32
+F 0x0C52 2,32
+F 0x0D14 2,32
+F 0x0DD6 2,32
+F 0x0E98 2,32
+F 0x0F5A 2,32
+F 0x101C 2,14
+F 0x108E 2,14
+F 0x1100 2,32
+F 0x11C2 2,31
+F 0x127E 2,28
+F 0x1328 2,28
+F 0x13D2 2,32
+F 0x1494 2,32
+F 0x1556 2,32
+F 0x1618 2,32
+F 0x16DA 2,23
+F 0x1766 2,13
+F 0x17B6 2,12
+F 0x17E8 2,12
+F 0x180E 2,8
+F 0x1850 2,10
+F 0x1870 2,10
+F 0x1890 2,10
+F 0x18B0 2,10
+F 0x18D0 2,10
+F 0x18F0 2,10
+F 0x1910 2,10
+F 0x1930 2,10
+F 0x1950 2,12
+F 0x198E 2,12
+F 0x19CC 2,12
+F 0x1A0A 2,12
+F 0x1A24 2,12
+F 0x1A3E 2,19
+F 0x1A8C 2,19
+F 0x1ADA 2,19
+F 0x1B28 2,19
+F 0x1B76 2,6
+F 0x1B84 2,6
+F 0x1B92 2,6
+F 0x1BA0 2,12
+F 0x1BC6 2,12
+F 0x1BEC 2,11
+F 0x1C46 2,11
+F 0x1CA0 2,17
+F 0x1D2A 2,22
+F 0x1DB0 2,27
+F 0x1E54 2,7
+F 0x1E72 2,20
+F 0x1F14 2,20
+F 0x1FB6 2,19
+F 0x2017 2,19
+F 0x2078 2,19
+F 0x20D9 2,12
+F 0x210B 2,12
+F 0x213D 2,13
+F 0x2166 2,13
+F 0x218F 2,9
+F 0x21B5 2,9
+F 0x21DB 2,8
+F 0x21FD 2,8
+F 0x221F 2,14
+F 0x2259 2,14
+F 0x2293 2,12
+F 0x22AD 2,19
+F 0x2321 2,19
+F 0x2395 2,11
+F 0x23C3 2,20
+F 0x2429 2,20
+F 0x248F 2,20
+F 0x24F5 2,23
+F 0x2598 2,23
+F 0x263B 2,8
+F 0x264D 2,16
+F 0x266F 2,13
+F 0x26A5 2,12
+F 0x26D7 2,13
+F 0x2700 2,17
+F 0x2724 2,21
+F 0x2750 2,25
+F 0x2784 2,17
+F 0x27DB 2,27
+F 0x289A 2,31
+F 0x2975 2,8
+F 0x29AF 2,8
+F 0x29E9 2,8
+F 0x2A23 2,7
+F 0x2A33 2,5
+F 0x2A49 2,14
+F 0x2A67 2,13
+F 0x2A90 2,17
+F 0x2AD6 2,5
+F 0x2AEC 2,5
+F 0x2B02 2,10
+F 0x2B18 2,10
+F 0x2B42 2,10
+F 0x2B6C 2,5
+F 0x2B82 2,10
+F 0x2BAC 2,10
+F 0x2BD6 2,10
+F 0x2BF6 2,10
+F 0x2C16 2,7
+F 0x2C26 2,5
+F 0x2C32 2,26
+F 0x2CB6 2,30
+F 0x2D4E 2,20
+F 0x2DB4 2,20
+F 0x2E1A 2,16
+F 0x2E9C 2,16
+F 0x2F1E 2,8
+F 0x2F30 2,14
+F 0x2F6A 2,8
+F 0x2F7C 2,6
+F 0x2F8A 2,21
+F 0x2FE0 2,18
+F 0x302A 2,9
+F 0x303E 2,9
+F 0x305B 2,23
+F 0x30D0 2,23
+F 0x3145 2,16
+F 0x3157 2,15
+F 0x3195 2,15
+F 0x31D3 2,8
+F 0x31FD 2,8
+F 0x322F 2,5
+F 0x324F 2,8
+F 0x3279 2,8
+F 0x32AB 2,10
+F 0x32C1 2,8
+F 0x32D3 2,18
+F 0x331D 2,11
+F 0x3340 2,11
+F 0x3363 2,16
+F 0x3425 2,5
+F 0x3431 2,8
+F 0x344B 2,16
+F 0x347D 2,11
+F 0x3495 2,5
+F 0x34A1 2,8
+F 0x34BB 2,16
+F 0x34ED 2,11
+F 0x3505 2,3
+F 0x350A 2,11
+F 0x352D 2,22
+F 0x35DF 2,16
+F 0x3621 2,16
+F 0x3663 2,10
+F 0x36A1 2,1
+F 0x450C w8
+F 0x46AC 16
+F 0x57D7 32
+F 0x67D7 4
+F 0x6BD7 4
+F 0x6DAB 16
+F 0x6FAB 5
+F 0x79BD 1,w3
+F 0x7B76 w8
+F 0x7C1B 5
+F 0x7C3B 2
+F 0x7CB9 4
+F 0x7E67 1,w1
+F 0x7E80 1,w1
+F 0x81D5 10
+F 0x8245 w8
+F 0x8351 w2,3
+F 0x856C 8
+F 0x94D5 8
+F 0x9645 8
+F 0x97B5 8
+F 0x9805 8
+F 0x98D5 14
+F 0xA05E w8
+F 0xAB0D 8
+F 0xAF0D 8
+F 0xB30D 8
+F 0xB76D 8
+F 0xBBCF 32

@@ -1,0 +1,7 @@
+# Puntos de entrada del cargador
+0xC000   # BLOAD"CAS:",R: el BIN dice arranque 0xC000
+0xC05B   # el jp que el cargador escribe en 0x001C (CALSLT) para el juego
+0xC1C2   # segunda entrada del cargador (solo los 0x4000 bytes de la pagina 1): SIN LLAMAR
+0xC222   # motor de la cinta en marcha (out 0xAB,8): SIN LLAMAR
+0xC22C   # escribir un registro del VDP (R7): SIN LLAMAR
+0xC0AE   # SIN LLAMAR: CALSLT para ranuras expandidas (IY ranura, IX direccion; acaba en el CALSLT de la RAM de la BIOS, 0xF38C); nadie lo llama

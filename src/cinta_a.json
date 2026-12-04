@@ -1,0 +1,58 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200f0000006d616b655453582076302e382e3562",
+   "info": "META TSX.RIPPER = makeTSX v0.8.5b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200d000000424c4f4144224341533a222c52",
+   "info": "META TSX.LOAD = BLOAD\"CAS:\",R"
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020203f0000004d7574616e205a6f6e6520283139383929284f70657261292853696465204129284553295b215d5b424c4f4144274341532d272c525d5b76302e382e35625d",
+   "info": "META TOSEC.NAME = Mutan Zone (1989)(Opera)(Side A)(ES)[!][BLOAD'CAS-',R][v0.8.5b]"
+  },
+  {
+   "id": 50,
+   "head": "410009000a4d7574616e205a6f6e65010a4f7065726120536f6674020a4f7065726120536f667403043139383904026573050467616d65060007000806536964652041",
+   "info": "ARCHIVE 0x00=Mutan Zone | 0x01=Opera Soft | 0x02=Opera Soft | 0x03=1989 | 0x04=es | 0x05=game | 0x06= | 0x07= | 0x08=Side A"
+  },
+  {
+   "id": 75,
+   "head": "4004ab02ff775605ab022454",
+   "info": "KCS  pause=1088ms pilot=30719x683T bit0=1366T bit1=683T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block04.raw"
+  },
+  {
+   "id": 75,
+   "head": "fb22ad02fe1d5a05ad022454",
+   "info": "KCS  pause=8955ms pilot=7678x685T bit0=1370T bit1=685T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block05.raw"
+  },
+  {
+   "id": 75,
+   "head": "ff26af0201785e05af022454",
+   "info": "KCS  pause=9983ms pilot=30721x687T bit0=1374T bit1=687T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block06.raw"
+  },
+  {
+   "id": 75,
+   "head": "0702b302ff776605b3022454",
+   "info": "KCS  pause=519ms pilot=30719x691T bit0=1382T bit1=691T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block07.raw"
+  },
+  {
+   "id": 75,
+   "head": "0000b402fe776805b4022454",
+   "info": "KCS  pause=0ms pilot=30718x692T bit0=1384T bit1=692T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block08.raw"
+  }
+ ]
+}

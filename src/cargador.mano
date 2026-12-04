@@ -1,0 +1,193 @@
+B 0xC000 ===== EL CARGADOR (BLOAD"CAS:",R) =====
+L 0xC000 cargador  Busca RAM para las paginas 1 y 0, deja CALSLT apuntando a 0xC05B y carga el juego
+C 0xC000 ld hl,0xC000: H = 0xC0, la pagina 3 (no se usa: lo pisa el ld h de despues)
+C 0xC003 pila propia
+C 0xC006 la pagina 1 (0x4000)
+C 0xC008 que ranura tiene RAM ahi
+C 0xC00B ninguna: al arranque del MSX
+C 0xC00E se pone esa RAM en la pagina 1
+C 0xC013 la pagina 0 (0x0000)
+C 0xC018 sin RAM: al arranque
+C 0xC01B la ranura de la RAM de la pagina 0, para despues
+C 0xC01E la RAM en la pagina 0 (se va la BIOS)
+C 0xC021 jp 0xC05B en 0x001C: el CALSLT del juego
+C 0xC02C ret en 0x0038: las interrupciones no hacen nada mientras se carga
+C 0xC031 a cargar
+L 0xC034 busca_ram  Prueba las 16 ranuras (las 4 de abajo sin expandir) escribiendo 0xAA en HL de cada una; Cy si ninguna
+C 0xC034 de la 15 a la 0
+L 0xC036 prueba_ranura  Una ranura: de la 4 en adelante, expandida (bit 7)
+C 0xC039 de la 4 en adelante, ranura expandida (bit 7)
+C 0xC03F la ranura que se prueba
+C 0xC044 WRSLT: escribe 0xAA
+C 0xC04A RDSLT: lo lee
+C 0xC04D RAM: lo que se escribe se lee
+C 0xC054 ninguna
+L 0xC056 ram_encontrada  A = la ranura
+L 0xC05B calslt  El CALSLT del juego (en 0x001C): la BIOS en la pagina 0, llama a IX y vuelve a poner la RAM
+C 0xC05B la BIOS en la pagina 0
+C 0xC05E llama a la rutina
+C 0xC061 la RAM otra vez
+C 0xC064 con las interrupciones abiertas
+L 0xC066 salta_ix  jp (ix)
+L 0xC068 ram_en_pagina_0  La RAM del juego (0xC1A1) en la pagina 0
+C 0xC06D la pagina 0
+C 0xC070 la ranura de la RAM
+C 0xC073 puesta
+L 0xC07B bios_en_pagina_0  La BIOS (la ranura de EXPTBL) en la pagina 0
+C 0xC080 la pagina 0
+C 0xC083 la ranura de la BIOS
+C 0xC086 puesta
+L 0xC08E pon_ranura  Pone la ranura A en la pagina de H (como ENASLT): por el puerto 0xA8 y, si esta expandida, el registro de subranuras
+C 0xC08E las mascaras de la pagina
+C 0xC091 expandida: primero la subranura
+C 0xC094 el puerto de ranuras
+C 0xC096 se cambian los dos bits de la pagina
+L 0xC09B pon_subranura  Ranura expandida: escribe la subranura y la apunta en SLTTBL (0xFCC5)
+C 0xC09C escribe el registro de subranuras
+C 0xC0A2 la subranura nueva
+C 0xC0A5 SLTTBL de esa ranura
+C 0xC0AB y ahora la ranura
+L 0xC0AE calslt_largo  CALSLT completo (IY ranura, IX direccion) para ranuras expandidas: acaba en el CALSLT de la RAM de la BIOS (0xF38C); SIN LLAMAR
+C 0xC0AE los registros del que llama se guardan
+C 0xC0B0 A = la ranura (de IY)
+C 0xC0B3 HL = la direccion (de IX)
+C 0xC0B6 las mascaras de la pagina
+C 0xC0B9 expandida
+C 0xC0BC el puerto de ranuras
+C 0xC0C2 la rutina de la BIOS que hace la llamada entre ranuras
+L 0xC0C5 mascaras_pagina  Para la ranura A y la pagina de H: C = la mascara que borra la pagina, B = la ranura puesta en ella
+C 0xC0C7 la pagina (bits 14-15 de H)
+C 0xC0CD 0xC0 rotado a su sitio
+L 0xC0CF rota_mascara  Rota la mascara 2 bits por pagina
+C 0xC0D5 la mascara de la pagina
+C 0xC0D6 y la de borrarla
+C 0xC0DA la ranura (bits 0-1)
+C 0xC0DE 0xAB + 0x55*n: la ranura repetida en los cuatro pares de bits
+L 0xC0E0 repite_ranura  Suma 0x55 por ranura
+C 0xC0E4 la ranura en todas las paginas
+C 0xC0E5 solo en la de H
+C 0xC0E8 NZ
+L 0xC0EA calslt_expandida  CALSLT a una ranura expandida: la subranura y, en la pagina 0, el camino de la BIOS
+C 0xC0EB la ranura
+C 0xC0EF y la pagina 0
+C 0xC0F5 escribe la subranura
+C 0xC104 SLTTBL
+C 0xC10C llama
+C 0xC114 las interrupciones como estaban
+C 0xC11B se deja todo como antes
+C 0xC11F el registro de subranuras
+L 0xC12B fin_calslt  Vuelve con los registros del que llamo
+L 0xC12E escribe_subranura  Pone en el registro de subranuras (0xFFFF) la subranura de A para la pagina; D = la vieja
+C 0xC12F la pagina 3 de la ranura: para ver el registro de subranuras
+C 0xC136 el puerto de ranuras
+C 0xC13E la subranura (bits 2-3)
+C 0xC144 repetida en los cuatro pares
+L 0xC146 repite_subranura  Suma 0x55 por subranura
+C 0xC14C la subranura en su pagina
+C 0xC151 el registro de subranuras se lee invertido
+C 0xC158 la subranura nueva
+C 0xC15B el puerto como estaba
+L 0xC162 calslt_pagina_0  CALSLT a la pagina 0 de una ranura expandida: por el camino de la BIOS (0xF398)
+C 0xC163 la mascara de la pagina 0
+C 0xC16A el puerto de ranuras
+C 0xC171 el registro de subranuras
+C 0xC187 la rutina de la BIOS
+C 0xC18E todo como estaba
+D 0xC1A1 0xC1A3 ranuras  0xC1A1: la ranura de la RAM de la pagina 0; 0xC1A2: la ranura que se prueba
+L 0xC1A3 carga  Carga la cinta: pantalla, pagina 0 (en 0x8000 y copiada a 0x0100) y pagina 1, y salta al juego
+C 0xC1A3 sin interrupciones
+C 0xC1A7 la BIOS en la pagina 0 para leer la cinta
+C 0xC1AA la pantalla de carga a 0xA000
+C 0xC1AD y se pone
+C 0xC1B0 0x3F00 bytes a 0x8000
+C 0xC1B3 que van a 0x0100
+C 0xC1B6 0x7FFF bytes a 0x4000
+C 0xC1B9 para el motor de la cinta
+C 0xC1BC la RAM en la pagina 0
+C 0xC1BF el juego
+L 0xC1C2 carga_corta  Otra carga sin pantalla y con 0x4000 bytes en la pagina 1 en vez de 0x7FFF: SIN LLAMAR (rastro de otra version de la cinta)
+C 0xC1C9 0x3F00 bytes a 0x8000
+C 0xC1CC que van a 0x0100
+C 0xC1CF 0x4000 bytes a 0x4000
+C 0xC1D2 para el motor
+L 0xC1DB lee_pantalla  0x1800 bytes de la cinta en 0xA000
+L 0xC1E3 lee_pagina_0  0x3F00 bytes en 0x8000
+L 0xC1EB lee_pagina_1  0x7FFF bytes en 0x4000
+L 0xC1F3 lee_pagina_1_corta  0x4000 bytes en 0x4000 (lo usa la carga corta)
+L 0xC1FB lee_bloque  Lee de la cinta un bloque sin cabecera de BC bytes en HL
+C 0xC1FD TAPION: el tono de guia del bloque
+L 0xC202 lee_byte  Un byte de la cinta
+C 0xC204 TAPIN
+C 0xC208 a la memoria
+C 0xC20B uno menos
+L 0xC211 a_pagina_0  Copia los 0x3F00 bytes de 0x8000 a 0x0100 con la RAM puesta en la pagina 0
+C 0xC211 la RAM en la pagina 0
+C 0xC21D la copia
+C 0xC21F la BIOS otra vez
+L 0xC222 motor_en_marcha  Pone el motor de la cinta en marcha (bit 4 del puerto C del PPI a 0): SIN LLAMAR
+L 0xC227 para_motor  Para el motor de la cinta (bit 4 del puerto C del PPI a 1)
+L 0xC22C pon_r7  Escribe A en el registro 7 del VDP (el color del borde): SIN LLAMAR
+L 0xC233 pon_pantalla  La pantalla de carga: SCREEN 2, los 0x1800 bytes de dibujos y todo blanco sobre negro
+C 0xC234 BDRCLR = 0
+C 0xC237 CHGCLR
+C 0xC23C CHGMOD 2
+C 0xC23F DISSCR: apagada mientras se escribe
+C 0xC24B LDIRVM: los dibujos a la tabla de patrones
+C 0xC256 FILVRM: colores blanco sobre negro
+C 0xC259 ENASCR
+D 0xBFFA 0xC000 cabecera_bin  Cabecera del fichero BIN: carga 0xC000, fin 0xC400, arranque 0xC000
+D 0xC25C 0xC401 restos  Restos de la memoria del ordenador donde se grabo la cinta: codigo y textos del MSX-DOS (AUTOEXEC BAT, COMMAND version 1.11)
+C 0xC026 jp
+C 0xC029 a 0xC05B
+C 0xC02E ret
+C 0xC03D ranura expandida
+C 0xC050 encontrada
+C 0xC052 la siguiente
+C 0xC059 NC: encontrada
+C 0xC068 sin interrupciones mientras se cambia
+C 0xC07B sin interrupciones mientras se cambia
+C 0xC098 la pagina de H con su ranura
+C 0xC0A9 a SLTTBL
+C 0xC0AC y ahora la ranura primaria
+C 0xC0E2 una vez por ranura
+C 0xC0ED subranura distinta de 0, o pagina distinta de 0
+C 0xC0FA IY = la ranura
+C 0xC11C la ranura de la pagina 3 para tocar el registro
+C 0xC123 el puerto como estaba
+C 0xC125 SLTTBL
+C 0xC12A con las interrupciones como antes
+C 0xC13C la pagina 3 de la ranura pedida
+C 0xC13F la subranura (bits 2-3 de A)
+C 0xC148 una vez por subranura
+C 0xC15C el puerto como estaba
+C 0xC15F la ranura primaria
+C 0xC165 la subranura (bits 2-3)
+C 0xC174 el registro de subranuras se lee invertido
+C 0xC17E la pagina 0 en la ranura primaria
+C 0xC181 la subranura en SLTTBL de la pagina
+C 0xC191 todo de vuelta
+C 0xC1A4 la pila
+C 0xC1C3 la pila
+C 0xC1D8 el juego
+C 0xC1DB destino
+C 0xC1DE 0x1800 bytes
+C 0xC1E3 destino
+C 0xC1E6 0x3F00 bytes
+C 0xC1EB destino
+C 0xC1EE 0x7FFF bytes
+C 0xC1F3 destino
+C 0xC1F6 0x4000 bytes
+C 0xC20A el siguiente byte
+C 0xC20E hasta acabar el bloque
+C 0xC214 desde 0x8000
+C 0xC217 a 0x0100
+C 0xC21A 0x3F00 bytes
+C 0xC222 bit 4 del puerto C a 0 (8 = 4*2 + 0)
+C 0xC227 bit 4 del puerto C a 1 (9 = 4*2 + 1)
+C 0xC22E registro 7
+C 0xC233 borde 0
+C 0xC23A SCREEN 2
+C 0xC242 desde 0xA000
+C 0xC245 a los dibujos de la VRAM
+C 0xC24E la tabla de colores
+C 0xC254 blanco sobre negro

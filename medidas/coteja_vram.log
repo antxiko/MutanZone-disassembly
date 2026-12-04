@@ -1,0 +1,5 @@
+vuelta 300: 2 bytes de VRAM distintos de 16384, registros distintos []; interrupciones desde el arranque: openMSX 3399, nuestro 3305
+   primeros: 16B3 16B4
+vuelta 600: 0 bytes de VRAM distintos de 16384, registros distintos []; interrupciones desde el arranque: openMSX 6215, nuestro 6086
+vuelta 100: 0 bytes de VRAM distintos de 16384, registros distintos []; interrupciones desde el arranque: openMSX 14050, nuestro 13783
+vuelta 300: 0 bytes de VRAM distintos de 16384, registros distintos []; interrupciones desde el arranque: openMSX 15579, nuestro 15303

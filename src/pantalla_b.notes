@@ -1,0 +1,2 @@
+D 0xA000 0xB800 pantalla_b  La pantalla de carga: 0x1800 bytes de dibujos para la tabla de patrones (SCREEN 2)
+# --- AUTO (tools/anota.py): se rehace entero ---

@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Ficheros de trabajo que `make` vuelve a generar solo
+# -----------------------------------------------------------------------------
+# 'work/*' y no 'work/': con el directorio excluido entero, los '!' de abajo no
+# podrian rescatar nada.
+work/*
+!work/msx.sym
+# lo ejecutado en las partidas de tools/cobertura.py: lo usan las pruebas
+!work/cob_a[0-9].json
+!work/cob_b[0-9].json
+extracted/
+
+# -----------------------------------------------------------------------------
+# La cinta original
+# -----------------------------------------------------------------------------
+# No se distribuyen las cintas: cada cual pone las suyas. El listado comentado
+# SI va incluido.
+*.tsx
+*.cas
+*.wav
+
+# -----------------------------------------------------------------------------
+# Basura del sistema y del entorno
+# -----------------------------------------------------------------------------
+.DS_Store
+__pycache__/
+*.pyc
+.forja/
+*.omr

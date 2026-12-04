@@ -1,0 +1,194 @@
+# Puntos de entrada que el trazado no deduce solo. Generado por tools/entradas.py desde las tablas.
+
+0x0103   # arranque: el cargador acaba en jp 0x0103
+0x9EB1   # la interrupcion: el juego escribe jp 0x9EB1 en 0x0038
+0xA044   # H.TIMI: el juego escribe jp 0xA044 en 0xFD9F
+
+# Descriptores de objeto en 0x79BD (63 tipos de 7 bytes): manejador de cada cuadro y de arranque
+0x3AEA   # tipo 0, cada cuadro (0x79BE)
+0x36A4   # tipo 0, arranque (0x79C0)
+0x4C72   # tipo 1, cada cuadro (0x79C5)
+0x5232   # tipo 1, arranque (0x79C7)
+0x3B15   # tipo 2, arranque (0x79CE)
+0x53CF   # tipo 3, arranque (0x79D5)
+0x53D2   # tipo 4, arranque (0x79DC)
+0x4C44   # tipo 5, cada cuadro (0x79E1)
+0x53FA   # tipo 5, arranque (0x79E3)
+0x4C99   # tipo 6, cada cuadro (0x79E8)
+0x4DF3   # tipo 6, arranque (0x79EA)
+0x4D1B   # tipo 8, cada cuadro (0x79F6)
+0x4EEC   # tipo 8, arranque (0x79F8)
+0x4CB2   # tipo 9, cada cuadro (0x79FD)
+0x4C84   # tipo 11, cada cuadro (0x7A0B)
+0x547A   # tipo 12, arranque (0x7A14)
+0x5488   # tipo 13, arranque (0x7A1B)
+0x4D35   # tipo 16, cada cuadro (0x7A2E)
+0x523A   # tipo 16, arranque (0x7A30)
+0x4C3F   # tipo 17, cada cuadro (0x7A35)
+0x54F0   # tipo 18, arranque (0x7A3E)
+0x54EB   # tipo 22, arranque (0x7A5A)
+0x4CC0   # tipo 23, cada cuadro (0x7A5F)
+0x522A   # tipo 23, arranque (0x7A61)
+0x526E   # tipo 24, arranque (0x7A68)
+0x5261   # tipo 25, arranque (0x7A6F)
+0x4CC9   # tipo 26, cada cuadro (0x7A74)
+0x551A   # tipo 27, arranque (0x7A7D)
+0x4D14   # tipo 28, cada cuadro (0x7A82)
+0x529B   # tipo 28, arranque (0x7A84)
+0x4D29   # tipo 29, cada cuadro (0x7A89)
+0x557E   # tipo 29, arranque (0x7A8B)
+0x4D5C   # tipo 30, cada cuadro (0x7A90)
+0x7828   # tipo 30, arranque (0x7A92)
+0x4D22   # tipo 31, cada cuadro (0x7A97)
+0x5343   # tipo 31, arranque (0x7A99)
+0x55E1   # tipo 32, arranque (0x7AA0)
+0x55F1   # tipo 33, arranque (0x7AA7)
+0x4C92   # tipo 34, cada cuadro (0x7AAC)
+0x5570   # tipo 34, arranque (0x7AAE)
+0x5425   # tipo 35, arranque (0x7AB5)
+0x561E   # tipo 36, arranque (0x7ABC)
+0x4BE1   # tipo 37, cada cuadro (0x7AC1)
+0x5693   # tipo 37, arranque (0x7AC3)
+0x931E   # tipo 38, arranque (0x7ACA)
+0x4BA4   # tipo 39, cada cuadro (0x7ACF)
+0x93CC   # tipo 39, arranque (0x7AD1)
+0x56AA   # tipo 40, arranque (0x7AD8)
+0x56DA   # tipo 41, arranque (0x7ADF)
+0x56F2   # tipo 42, arranque (0x7AE6)
+0x4CFB   # tipo 43, cada cuadro (0x7AEB)
+0x571C   # tipo 43, arranque (0x7AED)
+0x53AD   # tipo 44, arranque (0x7AF4)
+0x5727   # tipo 45, arranque (0x7AFB)
+0x53A2   # tipo 46, arranque (0x7B02)
+0x4CA7   # tipo 47, cada cuadro (0x7B07)
+0x5736   # tipo 47, arranque (0x7B09)
+0x9422   # tipo 48, arranque (0x7B10)
+0x93D2   # tipo 49, arranque (0x7B17)
+0x94C1   # tipo 50, arranque (0x7B1E)
+0x937C   # tipo 51, arranque (0x7B25)
+0x9390   # tipo 52, arranque (0x7B2C)
+0x546C   # tipo 53, arranque (0x7B33)
+0x4C87   # tipo 55, cada cuadro (0x7B3F)
+0x579D   # tipo 55, arranque (0x7B41)
+0x57BD   # tipo 56, arranque (0x7B48)
+0x545E   # tipo 57, arranque (0x7B4F)
+0x4CEB   # tipo 58, cada cuadro (0x7B54)
+0x5753   # tipo 59, arranque (0x7B5D)
+0x54AC   # tipo 60, arranque (0x7B64)
+0x4D7D   # tipo 62, cada cuadro (0x7B70)
+0x79B7   # tipo 62, arranque (0x7B72)
+
+# Tablas de estados 0x7B76-0x7C09: una palabra por estado, se saltan con jp (hl)
+0x779B   # estado de la palabra 0x7B76
+0x77A2   # estado de la palabra 0x7B78
+0x77A9   # estado de la palabra 0x7B7A
+0x77B0   # estado de la palabra 0x7B7C
+0x77B7   # estado de la palabra 0x7B7E
+0x77C9   # estado de la palabra 0x7B80
+0x77DB   # estado de la palabra 0x7B82
+0x77E2   # estado de la palabra 0x7B84
+0x77E9   # estado de la palabra 0x7B86
+0x77F0   # estado de la palabra 0x7B88
+0x77F7   # estado de la palabra 0x7B8A
+0x77FE   # estado de la palabra 0x7B8C
+0x7805   # estado de la palabra 0x7B8E
+0x7808   # estado de la palabra 0x7B90
+0x780F   # estado de la palabra 0x7B94
+0x7816   # estado de la palabra 0x7B96
+0x7829   # estado de la palabra 0x7B98
+0x7830   # estado de la palabra 0x7B9A
+0x7833   # estado de la palabra 0x7B9C
+0x783A   # estado de la palabra 0x7B9E
+0x7845   # estado de la palabra 0x7BA0
+0x784E   # estado de la palabra 0x7BA2
+0x7859   # estado de la palabra 0x7BA4
+0x7864   # estado de la palabra 0x7BA6
+0x786B   # estado de la palabra 0x7BA8
+0x7872   # estado de la palabra 0x7BAA
+0x787B   # estado de la palabra 0x7BAC
+0x7882   # estado de la palabra 0x7BAE
+0x7889   # estado de la palabra 0x7BB0
+0x7890   # estado de la palabra 0x7BB2
+0x7897   # estado de la palabra 0x7BB4
+0x789E   # estado de la palabra 0x7BB6
+0x54DF   # estado de la palabra 0x7BB8
+0x54D9   # estado de la palabra 0x7BBA
+0x54D3   # estado de la palabra 0x7BBC
+0x54C7   # estado de la palabra 0x7BBE
+0x54C1   # estado de la palabra 0x7BC0
+0x78A5   # estado de la palabra 0x7BC2
+0x78AC   # estado de la palabra 0x7BC4
+0x78B5   # estado de la palabra 0x7BC6
+0x78C0   # estado de la palabra 0x7BC8
+0x78C7   # estado de la palabra 0x7BCA
+0x78CE   # estado de la palabra 0x7BCC
+0x78DD   # estado de la palabra 0x7BCE
+0x78E4   # estado de la palabra 0x7BD0
+0x78F3   # estado de la palabra 0x7BD2
+0x7902   # estado de la palabra 0x7BD4
+0x7909   # estado de la palabra 0x7BD6
+0x7910   # estado de la palabra 0x7BD8
+0x7917   # estado de la palabra 0x7BDA
+0x791E   # estado de la palabra 0x7BDC
+0x792B   # estado de la palabra 0x7BDE
+0x792E   # estado de la palabra 0x7BE0
+0x7933   # estado de la palabra 0x7BE2
+0x793A   # estado de la palabra 0x7BE4
+0x7944   # estado de la palabra 0x7BE6
+0x794E   # estado de la palabra 0x7BE8
+0x7955   # estado de la palabra 0x7BEA
+0x795C   # estado de la palabra 0x7BEC
+0x7963   # estado de la palabra 0x7BEE
+0x796A   # estado de la palabra 0x7BF0
+0x7971   # estado de la palabra 0x7BF2
+0x7978   # estado de la palabra 0x7BF4
+0x797B   # estado de la palabra 0x7BF6
+0x7982   # estado de la palabra 0x7BF8
+0x94C9   # estado de la palabra 0x7BFA
+0x93FD   # estado de la palabra 0x7BFC
+0x799E   # estado de la palabra 0x7BFE
+0x79A5   # estado de la palabra 0x7C00
+0x7989   # estado de la palabra 0x7C02
+0x7990   # estado de la palabra 0x7C04
+0x7997   # estado de la palabra 0x7C06
+0x79AC   # estado de la palabra 0x7C08
+
+# Comandos del interprete de musica: tabla de 0xA05E, 15 entradas, se saltan con jp (hl) en 0xA2C9
+0xA2CA   # comando 0 (0xA05E)
+0xA2D4   # comando 2 (0xA060)
+0xA2E5   # comando 4 (0xA062)
+0xA32C   # comando 6 (0xA064)
+0xA352   # comando 8 (0xA066)
+0xA335   # comando 10 (0xA068)
+0xA36F   # comando 12 (0xA06A)
+0xA37A   # comando 14 (0xA06C)
+0xA38D   # comando 16 (0xA06E)
+0xA3A0   # comando 18 (0xA070)
+0xA3C2   # comando 20 (0xA072)
+0xA3E7   # comando 22 (0xA074)
+0xA401   # comando 24 (0xA076)
+0xA40E   # comando 26 (0xA078)
+0xA3AC   # comando 28 (0xA07A)
+
+# Movimientos del jugador: listas de (direccion pulsada, rutina) acabadas en 0xFF, jp (hl) en 0x36E3
+0x36E4   # lista 0x7E67, direccion 0x08
+0x3704   # lista 0x7E67, direccion 0x04
+0x3741   # lista 0x7E67, direccion 0x01
+0x3806   # lista 0x7E67, direccion 0x02
+0x394E   # lista 0x7E80, direccion 0x08
+0x3958   # lista 0x7E80, direccion 0x04
+0x3968   # lista 0x7E80, direccion 0x09
+0x3972   # lista 0x7E80, direccion 0x05
+0x3982   # lista 0x7E80, direccion 0x0A
+0x398C   # lista 0x7E80, direccion 0x06
+0x3948   # lista 0x7E80, direccion 0x00
+0x3962   # lista 0x7E80, direccion 0x01
+0x397C   # lista 0x7E80, direccion 0x02
+
+# Codigo SIN LLAMAR: ningun call, jp, jr ni palabra de la memoria apunta aqui (buscado en las 64 KB)
+# y ninguna partida lo ejecuta; se declara para que se lea como codigo
+0x47F4   # SIN LLAMAR: ajusta el dibujo por C o B (sigue a anima, que vuelve antes en 0x47F3)
+0x4EB2   # SIN LLAMAR: un ret entre dos rutinas
+0x533B   # SIN LLAMAR: azar y salto atras a 0x52E8
+0x9C57   # SIN LLAMAR: jp 0x9C77 (rellena_vram)
+0x9EA4   # SIN LLAMAR: desengancha: devuelve a H.TIMI los 5 bytes guardados en 0xA058

@@ -1,0 +1,1432 @@
+D 0x0100 0x0103 jp_cargador  jp 0xC000: los tres primeros bytes del bloque; el cargador salta a 0x0103, no a 0x0100
+B 0x0103 ===== ARRANQUE Y BUCLE PRINCIPAL =====
+L 0x0103 arranque  Entrada desde el cargador: pila propia en 0xC500 y todo el sistema en marcha (0xA020)
+C 0x0103 sin interrupciones hasta que el juego ponga las suyas
+C 0x0104 la pila baja desde 0xC500, justo encima del cargador
+L 0x010A partida_nueva  Vuelta a empezar: presentacion, partida nueva y bucle de juego (tambien tras BS o el fin)
+C 0x010D la zona de juego (el bufer de 0xB000) a cero
+C 0x0110 5 vidas y 1 vida por muerte
+C 0x0113 marcador: cifra de la barra, vidas y puntos
+C 0x0116 la musica de la presentacion
+C 0x0119 la zona de juego en blanco sobre negro mientras se monta
+C 0x011C la presentacion: vuelve al pulsar ENTER (partida) o BS (demo)
+C 0x011F la zona de juego con el color elegido (teclas 1-9)
+C 0x0122 variables de la partida
+C 0x0125 las tres bandas del fondo
+C 0x0128 la tabla de objetos vacia
+C 0x012B los objetos de la fase, desde la lista de 0x7CB9
+C 0x012E el jugador, en el arranque o en el ultimo punto de control
+C 0x0131 la mira del principio
+C 0x0137 el fondo de la pantalla
+C 0x013A la zona de juego, del bufer a la VRAM
+L 0x013D bucle_juego  Un cuadro de juego: teclas, trucos, pausa, la mira, el reloj y todos los objetos; cada 3 interrupciones
+C 0x013D las teclas del cuadro anterior, para ver que se acaba de pulsar
+C 0x0143 las teclas del cuadro (o las de la demo)
+C 0x0146 el truco E+G+O+S
+C 0x0149 las teclas 1-9: color de la zona de juego
+C 0x014C BS (abandonar) y STOP (pausa)
+C 0x014F la mira y el reloj
+C 0x0152 el cuadro del juego: objetos, pintado y volcado
+C 0x0155 a 50/3 cuadros por segundo
+L 0x015C espera_cuadros  Espera a que el contador de interrupciones 0xA7E2 llegue a E, y lo pone a cero
+C 0x015C 0xA7E2 sube en cada interrupcion (0xA044)
+L 0x0167 vidas_iniciales  5 vidas (0xA7CE) y 1 vida por muerte (0xA7AC; el truco C+H+A+R+L+Y la pone a 0)
+L 0x0171 variables_partida  Pone a su valor de arranque las variables de una partida
+C 0x0171 0x0620: el contador que usa el choque con el jugador (0x4C5F lo baja a 0x20)
+C 0x0178 0x9F40: tecla de color sin pulsar
+C 0x017C 0xA7F7 = 4
+C 0x0181 el desplazamiento del fondo (0xA7EB) y los puntos (0xA7CF) a cero
+C 0x018A 0xA7CB: 50 cuadros por segmento de la barra
+C 0x018F la cifra de la barra empieza en 9
+C 0x0194 y 20 segmentos
+C 0x0199 0xA7CC = 0x0400
+L 0x01A0 bandas_fondo  Las tres bandas del fondo empiezan en 0x0000, 0x0040 y 0x0080
+L 0x01B3 coloca_jugador  El jugador (objeto de 0xA87D): en el arranque, o en el punto de control 0xA7AB (tabla 0x7C1B)
+C 0x01B7 0xA7AB: el ultimo punto de control (0 = ninguno)
+C 0x01BD sin punto de control: estado 3 (arranque)
+C 0x01C6 con punto de control: su posicion en el fondo sale de la tabla de 0x7C1B
+C 0x01D5 la del jugador y la de su copia
+C 0x01DB el jugador listo para moverse
+C 0x01DE y la musica de la partida
+L 0x01E1 crea_objetos  Recorre la lista de objetos de la fase (0x7CB9: tipo, Y, X de 16 bits) y los pone en la tabla de 0xA88D
+C 0x01E9 0xAB5E: la lista de los que quedan fuera de la pantalla
+C 0x01EC 0xFF acaba la lista
+C 0x01F6 el descriptor del tipo (0x8E71)
+C 0x01FA tipo sin descriptor de pantalla (0xFF): se crea ya
+C 0x0200 la X del objeto
+C 0x0206 esta en la pantalla?
+C 0x020C fuera por la izquierda: se aparca con la marca 0x80
+C 0x0213 fuera por la derecha: se aparca con la marca 0x40 y se apunta en el objeto
+L 0x021D crea_objeto  Llena la ficha de 16 bytes del objeto IX con la entrada IY de la lista
+C 0x021D en uso y por arrancar
+C 0x0225 tipo, Y y X
+C 0x023D siguiente ficha
+L 0x0242 siguiente_de_lista  Siguiente entrada de la lista de objetos (4 bytes)
+L 0x0249 fin_aparcados  Cierra la lista de aparcados con 0xFF
+L 0x024C aparca_derecha  Aparca un objeto por la derecha: lo apunta en su ficha (0x0E/0x0F) y lo copia
+L 0x0256 aparca  Copia la entrada de la lista a la de aparcados (HL): marca C, numero de ficha y los 4 bytes
+L 0x026F vacia_objetos  Las fichas de objetos (0xA86D-0xAB5D) a cero y las dos marcas de fin 0xFF
+L 0x0285 teclas_partida  BS abandona la partida (sin punto de control); STOP la para hasta otra pulsacion
+C 0x0288 bit 7: BS
+C 0x028C sin punto de control: la proxima partida empieza de cero
+C 0x0293 bit 6: STOP
+C 0x0296 espera a que se suelte y a que se vuelva a pulsar
+L 0x029C espera_suelta_stop  Espera a que se suelte STOP
+L 0x02A7 espera_pulsa_stop  Espera a que se pulse STOP
+L 0x02B2 inicia_mira  La mira: en (0x34, 0), siguiendo el camino de 0x06EA, cada 4 cuadros, 24 vueltas
+C 0x02B2 0xA7C1/0xA7C2: su posicion
+C 0x02B9 0xA7C5 = 0: va por el camino; 0xA7C8: pasos que quedan del tramo
+C 0x02BC un paso cada 4 cuadros
+C 0x02C1 24 vueltas al camino
+C 0x02C6 el camino: tramos de 3 bytes (pasos, dy, dx)
+C 0x02CC y la pinta
+L 0x02D5 fin_de_partida  Sin vidas: sin punto de control, partida nueva; con el, cuenta de 9 a 0 y BS sigue desde el
+C 0x02D5 sin punto de control no hay nada que seguir
+C 0x02DC borra la barra
+C 0x02DF la cuenta empieza en '9'
+C 0x02E2 la cifra, en el marcador
+C 0x02EC medio segundo por cifra
+C 0x02F2 BS: sigue desde el punto de control
+C 0x02FB al llegar a '0' se pierde el punto de control
+L 0x0309 dibuja_marcador  La cifra de la barra, las vidas y los puntos
+L 0x0312 mira_y_reloj  Mueve la mira y descuenta el reloj de la barra
+L 0x0318 mueve_mira  Cada 4 cuadros: la mira sigue su camino o, si tiene destino (0xA7C5), va hacia el
+C 0x031D 0xFF: la mira ya no se mueve
+C 0x0326 tiene destino: va derecha a el
+C 0x0328 si el jugador la tapa, espera
+C 0x032C el tramo del camino
+C 0x0333 quedan pasos del tramo
+C 0x0336 el siguiente tramo (3 bytes)
+C 0x033F 0xFF acaba el camino
+C 0x0344 los pasos del tramo nuevo
+L 0x0349 paso_de_mira  Un paso: suma dy y dx del tramo a la posicion de la mira
+L 0x0363 fin_de_camino  Al acabar el camino vuelve a empezar; tras 24 vueltas pasa al siguiente (los 2 bytes de detras)
+L 0x036F camino_nuevo  Pone el camino de la palabra IY+1: su primer tramo y la cuenta de vueltas
+L 0x0380 mira_a_destino  La mira va a la columna 0x13 y luego a la fila 0xA7C6; al llegar se para y salta 0x54F9
+C 0x0383 primero la columna
+C 0x0392 luego la fila
+C 0x03A7 en su sitio: quieta para siempre y avisa
+L 0x03AF reloj  Cada 50 cuadros quita un segmento de la barra; con 20 gastados baja la cifra y la rellena
+C 0x03AF en pausa o sin jugador no cuenta
+C 0x03B3 0xA7CB: lo baja la interrupcion
+C 0x03B8 otros 50 cuadros
+C 0x03C0 un segmento menos
+C 0x03C4 con la cifra a 0 la barra se queda vacia
+C 0x03CD barra llena otra vez
+L 0x03D5 dibuja_cifra_barra  La cifra de la barra (0xA7CA) en el marcador, columna 0x2E, fila 0x98
+L 0x03E1 dibuja_vidas  Las vidas (0xA7CE) en el marcador, en dos cifras
+C 0x03E8 a cifras en 0xA7D4
+C 0x03F1 en (0x0C, 0xA0)
+L 0x03F9 dibuja_puntos  Los puntos (0xA7CF) en el marcador, en (0x32, 0x98)
+L 0x0403 musica_partida  La musica de la partida: los tres canales con el guion de 0xA746
+L 0x040F musica_presentacion  La musica de la presentacion: canales en 0xA543, 0xA4AC y 0xA746
+B 0x9990 ===== TEXTOS EN LA ZONA DE JUEGO =====
+L 0x9990 escribe_cadena  Escribe la cadena IY en el bufer: 0xFF fila columna cambia de sitio, 0x20 deja hueco, 0 acaba
+C 0x9993 0: fin
+C 0x9995 0xFF: posicion nueva
+C 0x99A4 la direccion en el bufer
+C 0x99B2 el espacio no se pinta
+C 0x99BB una columna mas
+L 0x99C4 letra  HL = el dibujo de 8 bytes de la letra A: cifras desde 0x97B5 (de '0'), letras desde 0x9805 (de 'A')
+C 0x99C6 de 'A' en adelante, la tabla de letras
+L 0x99CF ocho_por  HL = BC + 8*L
+D 0x99DC 0x99DD byte_99dc  un byte suelto entre dos rutinas (0xF5): no lo lee nadie
+L 0x99DD letra_en_bufer  Pinta la letra de la pila en la zona de juego, en la fila B y columna C
+L 0x99E1 pinta_letra_bufer  La letra A en el bufer, en DE
+L 0x99E7 escribe_letra  Pinta la letra A en (B fila, C columna): por debajo de 0x80 en el bufer, si no en la VRAM
+C 0x99E9 fila 0x80 en adelante: el marcador, directo a la VRAM
+C 0x99ED la direccion de VRAM
+L 0x99F8 vram_8  Escribe 8 bytes de HL en la VRAM, en DE
+C 0x9A03 tiempo para el VDP
+L 0x9A0F copia_8_filas  Copia 8 bytes de DE al bufer HL, uno por fila (32 bytes por fila)
+L 0x9A32 letra_media  La letra HL pintada medio caracter a la derecha: 4 pixeles en el byte DE y 4 en el siguiente
+C 0x9A39 se queda la mitad izquierda del primer byte
+C 0x9A4B y la derecha del segundo
+L 0x9A63 pinta_8_girado  Pinta 8 filas de DE en el bufer HL con las mitades de cada byte cambiadas: mascara C, color B
+C 0x9A64 borra lo que tapa
+C 0x9A67 el byte del dibujo
+C 0x9A70 fila siguiente
+L 0x9AE0 pinta_8  Pinta 8 filas de DE en el bufer HL: lo de HL se queda con la mascara C y se le suma el dibujo con B
+C 0x9AE1 borra lo que tapa
+C 0x9AE4 el byte del dibujo
+C 0x9AE9 fila siguiente
+B 0x9B3D ===== LA BIOS, LA VRAM Y LAS TECLAS =====
+L 0x9B3D llama_bios  Llama a la rutina IX de la BIOS (CALSLT con la ranura de EXPTBL): la pagina 0 tiene el juego
+C 0x9B42 IY alto = la ranura de la BIOS
+C 0x9B46 CALSLT: el cargador lo deja en 0xC05B
+L 0x9B4F vuelca_zona  La zona de juego, del bufer de 0xB000 a los dibujos 0x0408 de la VRAM: 16 filas de 30 caracteres
+C 0x9B52 desde el caracter 0x81 de cada tercio de la pantalla
+C 0x9B55 16 filas de caracteres de 8 pixeles
+C 0x9B57 el bufer tiene 32 bytes por fila de pixeles
+C 0x9B5C la direccion de VRAM de la fila
+C 0x9B66 tiempo para el VDP
+C 0x9B68 30 columnas
+C 0x9B6C sus 8 bytes, cada uno de una fila del bufer
+C 0x9B7D bufer: 8 filas abajo; VRAM: 256 bytes adelante
+L 0x9B83 color_zona_inicial  La zona de juego en blanco sobre negro (0xE0)
+L 0x9B87 color_zona  La zona de juego con el color de 0x9F3F (dibujo y fondo)
+C 0x9B8A la tabla de colores de la zona: 0x2408, 16 filas de 0xF0 bytes
+C 0x9B95 FILVRM
+L 0x9BA3 escribe_psg  Escribe C en el registro A del PSG
+L 0x9BAB tecla  NZ si esta pulsada la tecla E (mascara) de la fila A del teclado
+C 0x9BAB SNSMAT
+C 0x9BB2 pulsada = bit a 1
+L 0x9BB6 lee_mandos  0xA7A7 = lo pulsado: bit 0 arriba, 1 abajo, 2 izquierda, 3 derecha, 4 disparo, 5 ENTER, 6 STOP, 7 BS
+C 0x9BBA los dos mandos y los cursores (GTSTCK 2, 1 y 0)
+C 0x9BC7 la direccion, a bits
+C 0x9BCE y el boton (GTTRIG)
+C 0x9BDC las teclas de 0x7C0A: BS STOP ENTER espacio P O A Q
+C 0x9BEA TAB (fila 7, bit 3) hace lo mismo que ENTER
+L 0x9BFB lee_teclas  A = las teclas de la tabla HL (cuantas, y por cada una mascara y fila): la primera en el bit alto
+C 0x9C02 un bit mas
+C 0x9C0D pulsada
+L 0x9C13 direccion_a_bits  La direccion A de GTSTCK (1-8) a bits, con la tabla de 0x9C2B
+C 0x9C1A se suma a lo pulsado
+L 0x9C22 boton_pulsado  El boton del mando: bit 4 (disparo)
+L 0x9C2A nada  ret
+D 0x9C2B 0x9C33 bits_direccion  GTSTCK 1-8 a bits: arriba 1, arriba-der 9, der 8, abajo-der 0x0A, abajo 2, abajo-izq 6, izq 4, arriba-izq 5
+L 0x9C33 colores_6_filas  Rellena con A seis tiras de 0x70 bytes de la tabla de colores desde 0x2648
+L 0x9C5A truco_charly  Con C+H+A+R+L+Y pulsadas a la vez (tabla 0x822F), morir no quita vidas: 0xA7AC = 0
+C 0x9C5D las seis teclas
+C 0x9C60 las seis a la vez
+L 0x9C68 truco_egos  Con E+G+O+S pulsadas a la vez (tabla 0x823C), 0xA7A9 = 0xFF: el choque con un enemigo no mata
+C 0x9C6E las cuatro a la vez
+C 0x9C71 la misma marca que pone el choque (0x4C6C): ya tocado
+L 0x9C77 rellena_vram  Rellena con A un rectangulo de la VRAM en HL: B columnas (de 8 bytes) y C filas
+C 0x9C80 un byte de cada caracter
+L 0x9C91 rellena_bufer  Rellena con A un rectangulo del bufer HL: B/2 bytes de ancho y C filas
+C 0x9C96 la fila
+C 0x9C9A fila siguiente
+L 0x9CA4 vram_1  Escribe A en la VRAM, en HL
+L 0x9CB7 borra_bufer  La zona de juego entera (0xB000, 128 filas de 32 bytes) a cero
+L 0x9CC1 borra_barra  La barra del marcador (VRAM 0x1476, 20 caracteres) a cero
+L 0x9CCC dibuja_barra  La barra: si el reloj corre (0x4EB3), sus 20 caracteres desde DE; si no, la vacia
+C 0x9CD7 cada caracter de la barra
+C 0x9CDD 4 bytes
+L 0x9CF8 barra_vacia  Vacia la barra y sube 0xA7CC
+L 0x9D09 bajar_fila  HL + 32
+L 0x9D10 siguiente_columna  La direccion de VRAM del caracter de la derecha (8 bytes mas, con la fila dentro)
+L 0x9D1C pinta_barra  Pinta la barra: los segmentos gastados (20 - 0xA7C9) con 0x9F y los que quedan con 0x60
+C 0x9D21 segmentos que quedan
+C 0x9D2B los gastados
+L 0x9D3A pon_bits_vram  OR A en un rectangulo de la VRAM (B columnas, C filas): RDVRM, OR, escribe
+L 0x9D61 quita_bits_vram  AND A en un rectangulo de la VRAM: RDVRM, AND, escribe
+C 0x9D6C RDVRM
+L 0x9D88 tapa_zona  Rellena de 0xFF el bufer desde 0xB180: 0x60 filas de 30 bytes
+L 0x9D94 letra_y_espejo  Pinta la letra HL y, BC mas alla, la misma reflejada (en 0xC500)
+C 0x9DA0 da la vuelta a los 8 bits de cada fila
+L 0x9DC9 vram_8_dos  Escribe dos dibujos de 8 bytes en la VRAM: HL en DE y el siguiente C caracteres mas alla
+B 0x9DDE ===== EL FINAL DE LA PARTE 1 Y EL LETRERO =====
+L 0x9DDE final_parte1  El final: la zona de juego en negro con el letrero de 0x7E06 corriendo, hasta pulsar BS
+C 0x9DE1 musica de la presentacion
+C 0x9DE4 bucle: teclas, cada 8 cuadros
+C 0x9DF2 BS: partida nueva
+L 0x9DFC letrero_titulo  El letrero de la presentacion: el texto de 0x7024, en la fila de 0xBDFF
+L 0x9E04 letrero_final  El letrero del final: borra la banda y pone el texto de 0x7E06 en la fila de 0xB1FF
+L 0x9E15 pon_letrero  Fija la fila (0xA7D7), el texto (0xA7DB) y la posicion (0xA7D9 = 0)
+L 0x9E23 mueve_letrero  Corre el letrero 4 pixeles a la izquierda y mete por la derecha media letra
+C 0x9E23 8 filas (se puede saltar desde 0x3CB8, que pone 0x00 en 0x9E23)
+C 0x9E2A cada fila, 4 pixeles a la izquierda (0x4448)
+C 0x9E35 la posicion en el texto, en medias letras
+C 0x9E4D el 0 del final: vuelta al principio
+C 0x9E58 el espacio es la letra en blanco de 0x856C
+C 0x9E62 el acarreo dice que mitad de la letra
+L 0x9E72 mete_media_letra  Mete en la columna derecha (DE) la mitad derecha de la letra HL (con NC) o la izquierda (con C)
+L 0x9E8A mete_mitad_izq  La mitad izquierda de la letra en la columna de la derecha
+B 0x9EB1 ===== INTERRUPCION =====
+L 0x9EB1 interrupcion  El jp de 0x0038 viene aqui: guarda todo y llama a la KEYINT de la BIOS (que llama a H.TIMI)
+C 0x9EBF KEYINT de la BIOS
+L 0x9ED5 teclas_de_color  Las teclas 1-9 dan el color de la zona de juego (0x9F23); con el 0 pulsado, el del fondo
+C 0x9ED5 9 teclas
+C 0x9EF6 la tecla pulsada, a su color
+C 0x9F00 con el 0 pulsado cambia el fondo
+L 0x9F10 pon_color  Guarda el color (0x9F3F) y lo pinta
+L 0x9F17 color_de_fondo  El color va a la mitad baja (fondo)
+D 0x9F23 0x9F2C colores_teclas  Los colores de las teclas 1-9 (en la mitad alta): 1 0x10 negro ... 9 0xF0 blanco
+D 0x9F2C 0x9F3F teclas_color  9 teclas: del 9 al 1 (mascara y fila del teclado)
+D 0x9F3F 0x9F40 color_zona  El color de la zona de juego (alto el dibujo, bajo el fondo): 0xB0 al cargar
+L 0x9F40 copia_a_vram  Copia BC bytes de HL a la VRAM, en DE
+L 0x9F58 inicia_video  Engancha la interrupcion y pone SCREEN 2
+L 0x9F5E engancha  H.TIMI -> 0xA044 (guarda el que habia en 0xA058) y la interrupcion de 0x0038 -> 0x9EB1
+C 0x9F5F lo que tenga H.TIMI se copia detras del gancho nuevo, para seguir llamandolo
+L 0x9F80 pantalla  Borde negro, sprites de 16x16, SCREEN 2, dibujos a cero y colores en blanco sobre negro
+C 0x9F80 BDRCLR = 1
+C 0x9F8C sprites de 16x16 (RG1SAV bit 1)
+C 0x9F94 CHGMOD 2
+L 0x9FBB dibuja_marco  El marco de la pantalla: el tercio de abajo (dibujos y colores de 0xAB0D/0xAF0D) y el mapa de 0xBBCF
+C 0x9FBC 0x400 bytes de dibujos del marcador
+C 0x9FC8 y sus colores
+C 0x9FD7 el mapa del marco: 20 filas de 32 caracteres
+C 0x9FE5 el caracter menos '0'
+C 0x9FE7 por debajo de '0': nada
+L 0x9FFB pon_caracter  El caracter A del marco en la VRAM HL: sus 8 bytes de dibujo (0xB30D) y de color (0xB76D)
+L 0xA020 inicia  Variables a cero, interrupcion, pantalla, marco y zona de juego en blanco
+C 0xA020 0xA7A7-0xA86C
+L 0xA035 a_cero  Pone a cero de DE a HL
+L 0xA043 nada_2  ret
+B 0xA044 ===== CADA CUADRO (H.TIMI) Y LA MUSICA =====
+L 0xA044 cuadro  H.TIMI: sube el contador de cuadros, baja el de 50 cuadros y toca la musica
+C 0xA044 0xA7E2: lo mira el bucle principal
+C 0xA04B 0xA7CB: el reloj de la barra
+D 0xA05E 0xA07D ordenes_musica  Las 15 ordenes del interprete de musica (0x00, 0x02 ... 0x1C)
+L 0xA07D a_la_pila  Mete DE en la pila del canal IX
+L 0xA08E toca_musica  Toca una musica: los guiones HL, DE y BC en los canales 0, 1 y 2 (borra los tres y el ruido)
+C 0xA092 los tres canales a cero
+C 0xA09F 0x38: los tres tonos encendidos y los ruidos apagados
+L 0xA0BC efecto  Toca el guion HL en el primer canal libre
+L 0xA0D2 canal_libre  Z si el canal A (0-2) esta libre (bit 7 a cero)
+L 0xA0EE prepara_canal  Pone el guion HL en el canal A: envolventes vacias, pila, en marcha
+C 0xA0F4 el canal 0 (0xA801) y su pila
+C 0xA110 el guion
+C 0xA116 las envolventes, la vacia de 0xA07C
+C 0xA12B la pila
+C 0xA132 en marcha
+L 0xA142 toca  Un cuadro de los tres canales y lo que dan, al PSG
+L 0xA169 al_psg  Volumen y tono de cada canal al PSG (canal 0 -> C, 1 -> B, 2 -> A), el mezclador y el ruido
+C 0xA16D callado: no se toca
+C 0xA171 volumen (registro 10)
+C 0xA17B tono (registros 4 y 5)
+C 0xA1CF el mezclador (registro 7)
+C 0xA1D8 el ruido (registro 6), solo si ha cambiado (bit 7)
+L 0xA1EA canal  Un cuadro del canal IX (A = 1-3): si suena, envolventes; si se acabo la nota, lee el guion
+C 0xA1EE parado: se calla
+C 0xA1F5 el canal que se esta tocando (para las ordenes de ruido)
+C 0xA1F8 lo que queda de nota
+C 0xA210 nota acabada: ordenes hasta la siguiente nota (bit 0)
+L 0xA220 envolvente_volumen  El volumen: cada (ix+0A)+1 cuadros suma al volumen el siguiente paso de su tabla
+C 0xA220 acabada
+C 0xA23B 0x80 vuelve a empezar la tabla
+C 0xA24A 0x81 la acaba
+C 0xA254 volumen + paso, de 0 a 15
+L 0xA266 envolvente_tono  El tono: cada (ix+10)+1 cuadros suma al periodo el siguiente paso de su tabla (con signo)
+C 0xA290 0x81 la acaba
+C 0xA29A periodo + paso
+L 0xA2B7 orden  Lee la orden del guion y salta a ella (tabla de 0xA05E)
+L 0xA2CA o_fin  Orden 0x00: el canal se para
+L 0xA2D4 o_llama  Orden 0x02: llama al guion de la palabra que sigue (la vuelta a la pila)
+L 0xA2E5 o_nota  Orden 0x04: una nota (periodo y duracion): rearranca las dos envolventes y acaba las ordenes del cuadro
+C 0xA2EB el periodo
+C 0xA2F5 la duracion
+C 0xA2FF el volumen base
+C 0xA305 las dos envolventes desde el principio
+L 0xA32C o_volumen  Orden 0x06: el volumen base
+L 0xA335 o_ruido_fuera  Orden 0x0A: apaga el ruido del canal (bit 3, 4 o 5 del mezclador)
+L 0xA352 o_ruido  Orden 0x08: enciende el ruido del canal
+L 0xA36F o_frec_ruido  Orden 0x0C: la frecuencia del ruido
+L 0xA37A o_env_volumen  Orden 0x0E: la envolvente de volumen (velocidad y tabla)
+L 0xA38D o_env_tono  Orden 0x10: la envolvente de tono (velocidad y tabla)
+L 0xA3A0 o_salta  Orden 0x12: sigue en el guion de la palabra que sigue
+L 0xA3AC o_fin_repite_2  Orden 0x1C: fin de la repeticion de 0x1A con vuelta
+L 0xA3C2 o_vuelve  Orden 0x14: vuelve del guion llamado; sin nada en la pila, el canal se para
+L 0xA3DE para_canal  El canal se para
+L 0xA3E7 o_nada  Orden 0x16: nada
+L 0xA3E8 sigue_guion  Avanza el guion un byte
+L 0xA3F0 de_la_pila  Saca DE de la pila del canal
+L 0xA401 o_repite  Orden 0x18: repite B veces lo que sigue (mete la direccion y la cuenta)
+L 0xA40E o_fin_repite  Orden 0x1A: fin de la repeticion: otra vuelta mientras quede cuenta
+L 0xA423 cuenta_a_pila  Mete la cuenta B en la pila del canal
+L 0xA432 cuenta_de_pila  Saca la cuenta B de la pila del canal
+B 0x36A4 ===== EL JUGADOR =====
+L 0x36A4 jugador_teclas  Arranque del jugador (tipo 0): segun lo pulsado elige movimiento de la lista 0x7E67 (sin disparo) o 0x7E80 (con disparo)
+C 0x36A4 deja de estar en una secuencia
+C 0x36AB nada pulsado: quieto
+C 0x36AF bit 4: disparo
+C 0x36B4 bit 5: ENTER, el arma especial
+C 0x36B9 la direccion sola
+C 0x36BB lista sin disparo
+L 0x36C2 jugador_con_disparo  Con el disparo pulsado: lista 0x7E80 (direccion -> rutina de disparo)
+L 0x36CB busca_en_lista  Busca A en la lista IY (clave, direccion; 0xFF acaba) y salta a su rutina
+C 0x36D2 encontrada
+C 0x36D5 3 bytes por entrada
+L 0x36DD salta_lista  Salta a la direccion de la entrada IY
+L 0x36E4 jugador_derecha  Derecha: mira a la derecha y anda con la animacion 0x7E9C; sin suelo cae (estado 3), con suelo coge impulso
+C 0x36E4 mira a la derecha
+C 0x36EC el paso de la animacion
+C 0x36F0 cae o pisa
+C 0x36F3 sin suelo debajo: cae
+C 0x36F9 estado 3: cayendo
+L 0x36FE jugador_pisa  Con suelo debajo: mas impulso para el salto y mira si el bloque es mortal
+L 0x3704 jugador_izquierda  Izquierda: mira a la izquierda y anda con la animacion 0x7EA1; sin suelo cae (estado 4)
+C 0x3704 mira a la izquierda
+C 0x3719 estado 4: cayendo
+L 0x371E jugador_cae_salto  Salto de la animacion IY: un paso y, al tocar suelo, quieto (estado 0)
+L 0x3720 jugador_cae  Un paso de la animacion IY; al tocar suelo, quieto y mira el bloque que pisa
+C 0x372B al tocar suelo: estado 0
+L 0x3735 mas_impulso  Sube el impulso del salto (0xA7DD) de 2 en 2 hasta 8
+L 0x3741 jugador_arriba  Arriba: salta; con impulso (0xA7DD) estado 1, si no estado 2
+L 0x374C jugador_salta  Estado del salto: dispara si se pulsa y sube con el impulso (0xA7DD) por la animacion IY
+C 0x3756 con disparo, otra animacion (0x7EB1)
+C 0x375A la altura del salto
+C 0x3763 acaba el salto: quieto
+L 0x3772 jugador_salto_corto  Estado 2: el salto sin impulso
+L 0x3777 jugador_salta_2  Salto de 6 pasos (animacion IY)
+L 0x3783 jugador_se_agarra  Si choca de lado con un bloque y esta casi a su altura, se cuelga del borde (estado 8)
+C 0x3783 choques de lado (bits 5 y 4)
+C 0x378E el bloque del choque (0xA7BF)
+C 0x379C a menos de 3 puntos del borde
+C 0x37AA colgado: estado 8, con la Y del borde
+L 0x37B8 jugador_sube_borde  Estado 6: sube al borde en tres pasos (16 arriba y luego encima)
+C 0x37BF cuenta de pasos
+C 0x37D0 paso 2: 16 puntos arriba
+C 0x37D6 paso 3: encima del bloque y un punto hacia dentro
+L 0x37FE jugador_fin_borde  Acaba la subida: dibujo A y quieto
+L 0x3806 jugador_agacha  Abajo: se agacha (estado 5): 0x12 puntos mas abajo y la caja de choque de 0x0E de alto
+C 0x380D la Y baja 0x12
+C 0x3812 el alto del jugador: 0x0E
+L 0x3818 jugador_agachado  Estado 5: agachado; al soltar abajo se levanta, con izquierda o derecha anda agachado
+C 0x381C la primera vez, el dibujo
+C 0x3829 sigue pulsado abajo?
+L 0x3834 jugador_levanta  Se levanta: estado A, el alto 0x20 y la Y 0x12 mas arriba
+C 0x383B el alto del jugador otra vez 0x20
+L 0x3849 agachado_derecha  Agachado y derecha: anda agachado con la animacion 0x7F3B
+L 0x3867 agachado_izquierda  Agachado e izquierda: anda agachado con la animacion 0x7F40
+L 0x3884 jugador_colgado  Estado 8: colgado del borde; arriba sube (estado 6), abajo se suelta (estado 3)
+L 0x389B jugador_especial  ENTER: el arma especial (estado 9) con el dibujo de 0x7EE9 segun el lado
+L 0x38B7 jugador_lanza  Estado 9: al soltar ENTER lanza el arma (efecto 0xA477) en su momento de la animacion
+C 0x38BB la primera vez, espera a soltar ENTER
+C 0x38E0 el dibujo en el que sale el arma (lado izquierdo o derecho)
+C 0x38F2 en ese dibujo, el objeto en una ficha libre de 0xA9FD (8)
+L 0x3901 jugador_espera  Espera (ix+4) cuadros y pasa al estado guardado en (ix+6)
+L 0x390F jugador_golpe  Golpeado: cae con la animacion IY; al tocar suelo espera 1 cuadro y pasa al estado C
+L 0x3920 jugador_muere_al_caer  Cae con la animacion IY y, al acabar, pierde una vida
+L 0x3927 jugador_cae_vacio  Cae hasta salir por abajo (Y = 0x8C): estado E
+L 0x393D jugador_muere_vacio  Ultima caida: al acabar la animacion, pierde una vida
+L 0x3948 dispara_quieto  Disparo sin direccion: hacia donde mira
+L 0x394E dispara_derecha  Disparo a la derecha (dibujo 0x0C, tiro 0)
+L 0x3958 dispara_izquierda  Disparo a la izquierda (dibujo 0x0D, tiro 1)
+L 0x3962 dispara_arriba  Disparo arriba: arriba-derecha o arriba-izquierda segun hacia donde mira
+L 0x3968 dispara_arriba_der  Disparo arriba-derecha (dibujo 0x0E, tiro 2)
+L 0x3972 dispara_arriba_izq  Disparo arriba-izquierda (dibujo 0x0F, tiro 3)
+L 0x397C dispara_abajo  Disparo abajo: abajo-derecha o abajo-izquierda segun hacia donde mira
+L 0x3982 dispara_abajo_der  Disparo abajo-derecha (dibujo 0x10, tiro 4)
+L 0x398C dispara_abajo_izq  Disparo abajo-izquierda (dibujo 0x11, tiro 5)
+L 0x3996 dispara_saltando  En el salto, con disparo: tira hacia donde mira con el dibujo que tenga
+L 0x39B0 dispara  El tiro C con el dibujo A: con el mismo dibujo, uno cada 5 cuadros; en una ficha libre de 0xA9FD (8 tiros)
+C 0x39B0 0xA7DE: el ultimo dibujo y su cuenta
+C 0x39BD 5 cuadros hasta el siguiente con el mismo dibujo
+C 0x39C9 las 8 fichas de los tiros
+C 0x39DB el tiro: 6 bytes de la tabla de 0x7F5B
+C 0x39E9 y el sonido
+L 0x39EF jugador_tocado  Estado de los golpes: sin suelo, retrocede con la animacion IY; con suelo, pierde una vida
+C 0x3A0E con suelo debajo: el sonido 0xA791
+L 0x3A14 jugador_tocado_suelo  Tocado en el suelo: el dibujo y pierde una vida
+L 0x3A1A pierde_vida  Pierde una vida (0xA7AC; sin vidas, fin de partida) y reaparece en el ultimo punto de control
+C 0x3A26 sin vidas: fin de partida
+C 0x3A2D menos 0xA7AC vidas (1; 0 con el truco CHARLY)
+L 0x3A3A reaparece  El jugador en el punto de control de su X (tabla de 0x7C1B, 5 bytes: X, Y, bandas, punto), el fondo redibujado
+C 0x3A3A el choque vuelve a matar (se quita el truco EGOS)
+C 0x3A3E 0xA7AA = 0xFF: corta el bucle de objetos de este cuadro
+C 0x3A43 la tabla de puntos de control, menos una entrada
+C 0x3A67 el desplazamiento del fondo del punto
+C 0x3A75 las bandas que se pueden mover
+C 0x3A7B el punto de control
+C 0x3A7E el jugador, 0x14 mas alla del borde izquierdo
+C 0x3A88 la Y del punto menos el alto del jugador
+C 0x3A9F el fondo y la pantalla otra vez
+L 0x3AAA jugador_quieto  Quieto: sin impulso, dibujo 1 (derecha) o 7 (izquierda)
+L 0x3ABC bloque_mortal  Si el bloque que pisa (0xA7BB) es mortal (tipo 1): sonido, estado A (golpeado) y 3 cuadros
+C 0x3AC3 el tipo del bloque (bits 0-3)
+C 0x3AD5 golpeado (A) y luego estado B
+L 0x3AEA jugador_cada_cuadro  Cada cuadro del jugador: por debajo de Y 0x78 (y no en caida) se cae al vacio (estado D)
+C 0x3AF0 ya cayendo
+C 0x3AF6 Y >= 0x78 y positiva
+C 0x3B08 estado D: al vacio
+L 0x3B15 arranque_tipo_2  Arranque del tipo 2: se mueve con su animacion hasta chocar y entonces anima 0x7F7F y se borra
+B 0x3B3E ===== EL CUADRO DEL JUEGO: OBJETOS, FONDO Y PINTADO =====
+L 0x3B3E cuadro_presentacion  Un cuadro de la presentacion: objetos, borra el rectangulo de 0xA86F y pinta los objetos
+L 0x3B47 borra_rectangulo  Borra en el bufer el rectangulo de 0xA86F (fila, columna) y 0xA871 (alto, ancho)
+L 0x3B5A cuadro_juego  Un cuadro: objetos, desplazamiento del fondo, restaurar fondo, pintar objetos, decorados, visor y volcar
+C 0x3B5A el manejador de cada objeto
+C 0x3B5D el fondo sigue al jugador
+C 0x3B60 el fondo de donde estaban los objetos
+C 0x3B63 los objetos encima
+C 0x3B66 el fondo que tapa a los objetos (0x6FAB)
+C 0x3B69 los objetos que entran por los lados
+C 0x3B6C el visor del marcador
+L 0x3B72 sigue_al_jugador  El fondo sigue al jugador: lo mantiene a 0x14 del borde izquierdo, salvo en los topes (0xA7F7)
+C 0x3B72 X del jugador menos el desplazamiento menos 0x14
+C 0x3B86 se va a la derecha: si se puede, el fondo avanza esa diferencia
+L 0x3B9B fondo_atras  Se va a la izquierda: si se puede, el fondo retrocede
+L 0x3BB2 restaura_fondo  Repinta el fondo en los rectangulos sucios del cuadro anterior (0x9F40: cuantos, y 4 bytes cada uno)
+L 0x3BD3 restaura_uno  Repinta el fondo de un rectangulo, corrido lo que haya avanzado el fondo (0xA7F8)
+L 0x3BD6 restaura_corrido  Repinta el fondo del rectangulo IY corrido A columnas
+L 0x3C0A restaura_trozo  Repinta del fondo el trozo del rectangulo que queda dentro (columnas, filas)
+L 0x3CAA pinta_objetos  Pinta los objetos de atras adelante (0xAB4D hacia abajo): borra los marcados y pinta los que estan en uso
+C 0x3CB4 bit 2: se borra la ficha
+C 0x3CC2 bit 5: no se pinta
+L 0x3CD4 pinta_objeto  Pinta el objeto IX: su dibujo (tipo, dibujo) y, si es compuesto, sus piezas
+C 0x3CE6 el dibujo del tipo L, numero C
+C 0x3CEC bit 7 de B: dibujo compuesto
+L 0x3D07 pieza_n  HL + 5*(B-1): la pieza B de la lista
+L 0x3D12 compuesto  Un dibujo compuesto: el primero y luego (ix+6) piezas de 5 bytes (dy, dx, dx girado, dibujo)
+L 0x3D96 pinta_dibujo  Pinta el dibujo HL (B alto, C ancho) en (0xA7FA, 0xA7FC): recorta, apunta el rectangulo sucio y lo pinta
+C 0x3D9B fuera de la pantalla: nada
+C 0x3DA8 bit 5: no se pinta
+L 0x3E11 fuera_de_pantalla  Fuera: se marca con el bit 6
+L 0x3E1A apunta_sucio  Apunta el rectangulo del dibujo en la lista de 0x9F40 (30 como mucho)
+L 0x3E3A rectangulo  Los 4 bytes del rectangulo: fila, columna, columnas y filas
+L 0x3E63 direccion_vram  La direccion de VRAM de la fila B (tabla 0x450C) y la columna C (medias columnas: 0x47AC)
+L 0x3E84 direccion_banda  La direccion en el bufer de (B, C) mas el origen de la banda (0xA7E5)
+L 0x3E8A direccion_bufer  DE = la direccion en el bufer de la fila B y la media columna C (fila >= 0x81: en la VRAM)
+C 0x3E9A media columna impar: 0x47AC = 0xFF
+L 0x3EAA delante  Repinta el fondo encima de los objetos en las zonas de la lista 0x6FAB (Y, X de 16 bits, alto, ancho; 0xFF acaba): lo que tapa
+L 0x3EE7 busca_dibujo  HL = el dibujo C del tipo L (tabla 0x041B); bit 7 de la palabra: girado (0xA7F6 = 0x80)
+L 0x3F07 tamano_dibujo  B = alto y C = ancho del dibujo HL (bit 7 de C: 0xA7E3)
+L 0x3F12 recorta  Cy si el dibujo no se ve; si no, deja en 0xA7F1-0xA7F5 lo que se ve de el
+L 0x3F18 recorta_x  El recorte en horizontal contra el fondo (0xA7EB, ancho 0xA7E7)
+L 0x3F7A recorta_y  El recorte en vertical (0xA7ED, alto 0xA7E9)
+L 0x3FE3 pinta_recortado  Pinta en el bufer el trozo visible del dibujo, fila a fila
+L 0x4010 pinta_fila  Una fila del dibujo: mascara y dibujo por medias columnas (o al reves si esta girado)
+L 0x4044 pinta_fila_girada  Una fila del dibujo girado: cada byte por la tabla de 0x472C, que da la vuelta a los 4 pixeles
+L 0x408B fondo_quieto  El fondo no se ha movido en este cuadro (0xA7F8 = 0)
+L 0x4090 fondo_avanza  El fondo avanza 0xA7EF medias columnas: corre el bufer y mete las columnas nuevas por la derecha
+C 0x40CB 0x07C0: el final del nivel
+C 0x40D3 bit 3 de 0xA7F7: no se avanza mas
+L 0x40DD tope_derecho  No deja pasar del final (0x07C0)
+L 0x40F6 fondo_retrocede  El fondo retrocede: corre el bufer a la derecha y mete columnas por la izquierda
+C 0x4137 en el principio: bit 2 de 0xA7F7
+L 0x4141 tope_izquierdo  No deja pasar del principio
+L 0x4157 corre_izquierda  Corre el bufer a la izquierda lo que avanza el fondo (bytes enteros y medio byte)
+L 0x4168 corre_bytes_izq  Corre el bufer entero A bytes a la izquierda (ldir)
+L 0x417D corre_medio_izq  Corre las 128 filas medio byte a la izquierda (0x4448)
+L 0x4194 corre_derecha  Corre el bufer a la derecha lo que retrocede el fondo
+L 0x41AB corre_bytes_der  Corre el bufer entero A bytes a la derecha (lddr)
+L 0x41C0 corre_medio_der  Corre las 128 filas medio byte a la derecha (0x44AA)
+L 0x41D1 columna_nueva_der  La tira de caracteres del fondo (0xC500) corre una columna y se mete la nueva a la derecha
+L 0x41E6 columna_nueva_izq  La tira de caracteres corre a la derecha y se mete la columna nueva a la izquierda
+L 0x41F1 columna_izq  Mete la columna de la izquierda (0xC500)
+L 0x41FB pinta_caracter_medio  Pinta un caracter del fondo en media columna (mascaras segun 0xA7B5 y 0x47AC)
+L 0x4229 pinta_columna  Pinta A caracteres de la columna IX del fondo en el bufer DE (enteros o en media columna)
+L 0x4250 pinta_columna_entera  Los caracteres de la columna, uno debajo de otro (0x100 = 8 filas)
+L 0x4276 pinta_columna_girada  Los caracteres de la columna con las mitades cambiadas
+L 0x429B pinta_columnas_dos  Dos medias columnas: enteras o corridas medio caracter
+L 0x42E9 pinta_fondo  Pinta el fondo entero: la tira de 0xC501 (16 filas de 32 caracteres) en el bufer
+L 0x431B columna_del_mapa  La columna DE del nivel: 8 bloques del mapa de 0x57D7 (fila cada 0x200), cada uno 2 caracteres de 0x67D7
+C 0x433C la variante de la columna (0x6DAB y los bits de 0x4418)
+C 0x434E 8 bloques de alto
+L 0x4369 bloque  Los dos caracteres de la columna C del bloque A: 4 bytes en 0x67D7 (o 0x6BD7 si la columna usa la variante)
+L 0x4387 llena_tira  Llena la tira de caracteres con las 33 columnas que se ven
+L 0x43A3 entran_objetos  Los objetos aparcados (0xAB5E, 6 bytes) que entran en la pantalla se crean en una ficha libre
+L 0x4402 aparcado_a_la_vista  Cy si la X del aparcado IY no esta a la vista
+L 0x440E pinta_visor  El visor del marcador: la ventana del bufer en la posicion de 0xA7C1
+L 0x4420 ficha_libre  IX = la primera ficha libre de las 22 de 0xA89D (Cy si no hay), a cero y en uso
+L 0x4448 medio_byte_izq  Corre 32 bytes de una fila medio byte a la izquierda (HL al final de la fila)
+L 0x44AA medio_byte_der  Corre 32 bytes de una fila medio byte a la derecha (HL al principio)
+B 0x47AE ===== CHOQUES, MOVIMIENTO Y AZAR =====
+L 0x47AE multiplica  HL = A * DE
+L 0x47C1 azar  A = numero al azar (0xA7B1, multiplicador lineal)
+L 0x47E2 anima  Un paso de la animacion: dibujos de C a B-1, uno cada E+1 cuadros (ix+3); Cy al acabar
+L 0x480B paso_anim  Cuenta los cuadros del dibujo y pasa al siguiente
+L 0x4831 distancia_x  HL = X del objeto - X del jugador (Cy si el jugador esta a la derecha)
+L 0x4846 distancia_y  A = |Y del jugador - Y del objeto| (Cy si el objeto esta debajo)
+L 0x4851 hacia_jugador  Velocidad hacia el jugador: dx = +-2 y dy segun la distancia en vertical
+L 0x4885 mueve_choca_y  Choques en vertical segun vaya hacia arriba o abajo
+L 0x488B choca_suelo  Bajando: busca bloque debajo; si lo hay, lo pisa (bit 6 de +1) y se queda encima
+C 0x4898 el tamano del objeto (0x7C3B)
+C 0x48A3 los bloques de su columna (0x8245)
+C 0x48A7 0x40: bloques que son suelo
+C 0x48CE pisa: encima del bloque y apunta el bloque en 0xA7BB
+L 0x48E2 choca_techo  Subiendo: busca bloque encima; si lo hay, se para debajo (bit 7 de +1)
+L 0x4932 choca_lados  En horizontal: si choca con un bloque, se pega a el (bits 4 y 5 de +1) y lo apunta en 0xA7BF
+L 0x49B9 recorre_bloques  Recorre los bloques de la columna (0xA7AE) buscando uno de la clase 0xA7B0 que se cruce
+L 0x4A09 siguiente_bloque  El siguiente bloque de la lista
+L 0x4A13 bloques_de_columna  La lista de bloques de la columna del objeto + DE (tabla 0x8245, una cada 128 puntos)
+L 0x4A34 choque_x  Cy si se cruzan en horizontal el objeto IX y el IY (anchos A y C)
+L 0x4A56 choque_y  Cy si se cruzan en vertical
+L 0x4A64 tamano_objeto  0xA7B9 = alto y 0xA7BA = ancho del tipo del objeto (tabla 0x7C3B)
+L 0x4A78 se_cruzan  Cy si los tramos (H, L) y (B, C) se cruzan
+L 0x4A80 ficha_a_cero  La ficha IY a cero y en uso
+L 0x4A94 crea_desde  Crea en la ficha IY un objeto con los 6 bytes de HL (dy, dx, vy, vx, tipo, dibujo) junto al objeto IX
+L 0x4AD3 libre_en_22  IY = la primera libre de las 22 fichas de 0xA89D
+L 0x4AD9 libre_en_b  Desde IY, B fichas
+L 0x4AE8 dispara_objeto  Crea el objeto HL junto a IX en una ficha libre de las B de IY, mirando hacia el jugador
+L 0x4AFE busca_tipo  Busca en B fichas desde IY una en uso del tipo A (Cy si no hay)
+L 0x4B11 persigue  Velocidad hacia el jugador: dx +-1 (si esta a mas de 10) y dy +-2
+L 0x4B54 visor_ve_jugador  Cy si el jugador esta dentro del visor: el visor se queda con su Y (0xA7C5)
+L 0x4B82 toca_jugador_ficha  Cy si el objeto toca al jugador (con la caja de 0xA88D)
+L 0x4BA4 vida_extra  Al tocarlo: una vida mas (hasta 15) y se convierte en el tipo 0x12
+L 0x4BB9 toca_jugador  Cy si el objeto toca al jugador
+L 0x4BE1 empuja  Al tocar al jugador lo empuja (estado F) y se pone en el estado 2
+L 0x4BFE le_dan  Cy si le da un tiro del jugador (fichas de 0xA9FD), IY = el tiro
+L 0x4C3F mata_y_muere  Mata al jugador si lo toca y muere si le dan
+L 0x4C44 mata_al_tocar  Si toca al jugador, lo mata
+L 0x4C48 mata_jugador  Mata al jugador (estado 7) salvo que ya este tocado (0xA7A9 = 0xFF; el truco EGOS lo deja asi)
+C 0x4C48 0xFF: ya tocado (o el truco)
+C 0x4C51 agachado: se levanta antes
+C 0x4C62 10 cuadros y estado 7
+L 0x4C72 nada_3  ret
+B 0x4C73 ===== LO QUE HACEN LOS OBJETOS =====
+L 0x4C73 muere_borrado  Si le dan: el objeto y el tiro se borran, y 50 puntos
+L 0x4C84 mata_y_cae  Mata al tocar y, si le dan, pasa al tipo 0x14 (25 puntos)
+L 0x4C87 cae_si_le_dan  Si le dan: el tiro se borra, el objeto pasa al tipo 0x14 y 25 puntos
+L 0x4C92 enemigo_suelta_1f  Como 0x4CEB y, al pasar al tipo 0x16, suelta un objeto del tipo 0x1F
+L 0x4C99 enemigo_16  Mata al tocar; si le dan pasa al tipo 0x16 y 10 puntos
+L 0x4CA7 enemigo_16_arriba  Por encima de la pantalla se borra; si no, como 0x4C99
+L 0x4CB2 enemigo_15  Mata al tocar; si le dan pasa al tipo 0x15 y 25 puntos
+L 0x4CC0 cae_tipo_12  Si toca al jugador lo mata y se convierte en el tipo 0x12
+L 0x4CC9 enemigo_estado_2  Si toca al jugador lo mata y pasa al estado 2; si le da un tiro especial (tipo 2), el tiro se borra; si no, 150 puntos
+L 0x4CEB enemigo_50  Mata al tocar; si le dan, tipo 0x16 y 50 puntos (Z si ha pasado)
+L 0x4CEE le_dan_16  Si le dan: tipo 0x16 y 50 puntos (Z si ha pasado)
+L 0x4CFB enemigo_13  Al tocar al jugador pasa al tipo 0x13; si no, si le dan, 100 puntos y tipo 0x13 (Z si es del 0x13)
+L 0x4D14 le_dan_suelta_1d  Si le dan (0x4CEE): suelta un 0x1D en las 5 fichas de 0xAB0D
+L 0x4D1B enemigo_suelta_5  Como 0x4CEB y, al pasar, despierta un objeto del tipo 5
+L 0x4D22 le_dan_suelta_22  Si le dan: suelta un 0x22
+L 0x4D29 enemigo_suelta_1c  Como 0x4CFB y, al pasar al tipo 0x13, despierta un 0x1C
+L 0x4D35 enemigo_100  Mata al tocar; si le dan, tipo 0x12 y 100 puntos
+L 0x4D3C cambia_si_le_dan  Si le da un tiro que no sea el especial, el tiro se borra, pasa al tipo C y suma B puntos
+L 0x4D4C borra_tiro_y_cambia  El tiro se borra y el objeto pasa al tipo A
+L 0x4D50 cambia_tipo  Pasa al tipo A desde el principio (dibujo y estado 0) y suma E puntos
+L 0x4D5C recarga_reloj  Al tocarlo: se borra y la barra se llena entera (cifra 9 y 20 segmentos)
+L 0x4D71 suma_puntos  Suma E a los puntos (0xA7CF) y los pinta
+L 0x4D7D toca_el_final  Al tocarlo se acaba la parte 1 (0x9DDE)
+L 0x4D84 suelta_grupo  Suelta el grupo A de la tabla 0x81D5 (10 bytes: cuantos, separacion, fichas, objeto)
+C 0x4D84 la entrada del grupo
+C 0x4D87 si alguna de sus fichas esta en uso, nada
+L 0x4DC2 grupo_libre  Cy si alguna de las fichas del grupo esta en uso
+L 0x4DE5 entrada_grupo  IY = la entrada A de la tabla de grupos (0x81D5, 10 bytes)
+L 0x4DF3 espera_y_vuelve  Espera (ix+4) cuadros; luego se pinta otra vez y vuelve al estado 1
+L 0x4E0B anda_y_sigue  Anda con la animacion IY y, al acabar, pasa al estado siguiente con la cuenta C
+L 0x4E18 sube_y_baja  Sube y baja (0x8FAC); al acabar la cuenta vuelve al estado anterior; si choca, se borra
+L 0x4E26 se_borra  Bit 2: la ficha se borra al pintar
+L 0x4E2B anda_y_borra  Anda; si choca con algo, se borra
+L 0x4E2E borra_si_choca  Si ha chocado con algo (bits 4-7 de +1), se borra
+L 0x4E39 vuela_y_borra  Vuela (0x8F6A) y, si choca, se borra
+L 0x4E3F vuela_hacia  Vuela mirando al jugador; cerca de el (0x19), al estado siguiente
+L 0x4E5B vuela_y_tira  Vuela y, cada 20 cuadros, tira hacia el jugador (0x8126 en 0xAA7D) con el sonido 0xA477
+L 0x4E62 tira_cada_20  Cada 20 cuadros, si el jugador esta a mas de 8, le tira un objeto
+L 0x4E90 anda_y_tira  Anda y, de vez en cuando (al azar > 0xC8), suelta el objeto 0x8131
+L 0x4EAA visor_objeto  Con el reloj corriendo, se mueve con 0x8FD9
+L 0x4EB3 reloj_corre  NZ si el reloj de la barra corre (y no esta el objeto de 0xA88D en el bit 6)
+L 0x4EBC queda_tiempo  NZ si queda tiempo en la barra
+L 0x4EC5 anda_y_suelta  Anda; si el azar da menos de 0x28, suelta el grupo 1
+L 0x4ED8 cae_al_suelo  Cae (dy 4) hasta pisar suelo; entonces, al estado siguiente
+L 0x4EEC estado_siguiente  Estado + 1
+L 0x4EF0 anda_y_suelta_3  Anda; con el jugador debajo y al azar, suelta el grupo 3
+L 0x4F07 sube_c  Sube 12 puntos cada cuadro (ix+6 veces) y luego suelta el objeto 0x7FA9 en 0xAB0D
+L 0x4F24 suelta_7fa9  Siguiente estado y suelta 0x7FA9
+L 0x4F33 baja_c  Baja 12 puntos cada cuadro hasta deshacer la subida
+L 0x4F4F anda_hacia  Anda hasta chocar o llegar a 4 del jugador: entonces se vuelve tipo 0x14 (si choca 0x13)
+L 0x4F73 a_tipo_13  Pasa al tipo 0x13
+L 0x4F77 desde_cero  Dibujo y estado a 0 y sin borrar
+L 0x4F83 anima_y_pasa  Anima; al llegar a un dibujo marcado, a estado 2 con el
+L 0x4F95 golpea  Estado de golpe: en el primer cuadro suelta el objeto HL o DE (segun el lado) con el sonido 0xA441; al 7, siguiente
+L 0x4FBE anima_y_vuelve  Anima; al dibujo marcado vuelve al estado 0 (o se borra si (ix+5) tiene el bit 7)
+L 0x4FD2 borra_y_despierta  Se borra y despierta al objeto del tipo 5
+L 0x4FD6 despierta_5  Despierta (estado 0) al objeto del tipo 5 de las fichas de 0xA89D
+L 0x4FF3 avanza_3  Avanza 3 puntos hacia donde mira; al chocar de lado, siguiente estado
+L 0x502C anima_cuenta  Anima; al acabar baja (ix+6) y se borra al no quedar
+L 0x5041 vuela_hasta_chocar  Se mueve y, al chocar de lado, pasa al tipo 0x13
+L 0x5058 salta_hacia  Salta (0x8F28 / 0x9019) hacia el jugador
+L 0x5078 salta_al_bloque  Apunta la altura del bloque del choque para el salto
+L 0x508C solo_anima  Solo anima
+L 0x508F salto_y_cero  Salto (0x8EB0) de (ix+6) pasos y vuelve al estado 0
+L 0x5099 tira_lado  Tira el objeto HL (o DE si mira a la izquierda) en las 22 fichas y vuelve al estado guardado
+L 0x50B5 tira_si_cerca  Si el jugador esta a menos de 0x14 en horizontal y 0x20 en vertical, tira 0x8038/0x803E
+L 0x50F0 vuela_cuenta  Vuela; al acabar la cuenta, desde cero
+L 0x50FB anima_y_mueve  Anima y se mueve
+L 0x5101 sube_5  Sube 5 veces con la animacion (sonido 0xA460) y pasa al estado 2
+L 0x5123 baja_5  Deshace la subida; al acabar, estado 0 (o 3)
+L 0x5149 fin_sube_baja  Acaba la subida y bajada
+L 0x515B sonido_a460  El sonido de 0xA460
+L 0x5161 atrapa  Atrapa al jugador (estado 0x10) y lo pone en su sitio; bit 1 de 0xA7F7
+L 0x51A3 sube_y_cambia  Sube y baja y pasa al tipo 0x15
+L 0x51AE estalla  Estalla: 4 trozos (0x813A) con las velocidades de 0x8140, y se borra
+L 0x51D9 anima_suelta_80b8  Anima y al dibujo marcado suelta 0x80B8 (sonido 0xA477)
+L 0x51F8 anima_y_esconde  Anima y al dibujo marcado deja de pintarse
+L 0x5205 se_gira_al_jugador  Mira hacia el jugador y espera un rato al azar
+L 0x522A animacion_7fcc  Anima con 0x7FCC
+L 0x5232 persigue_1  Persigue al jugador y pasa al estado 1
+L 0x523A espera_jugador  Escondido hasta que el jugador pasa por debajo un rato; luego sale
+L 0x5261 a_derecha_hasta  Mira a la derecha; se esconde cuando el jugador queda a mas de 0x0C
+L 0x526E a_izquierda_hasta  Mira a la izquierda; se esconde cuando el jugador queda a mas de 6
+L 0x5290 escondido  Sin pintar y no choca
+L 0x529B salta_o_tira  Segun la distancia y el azar: salta, tira (0x8011/0x8017) o se acerca
+L 0x5343 corre_y_gira  Corre; si el jugador esta lejos y salta, se da la vuelta; a veces suelta 0x8049
+L 0x53A2 suelta_80d2  Cada 30 cuadros suelta 0x80D2 en 0xAB0D
+L 0x53AD suelta_80be  Cada 30 cuadros suelta 0x80BE en 0xA89D
+L 0x53B8 suelta_cada_30  Suelta el objeto HL cada 30 cuadros
+L 0x53CF generador_0  Generador: suelta el grupo 0 cuando el jugador se acerca (4 veces)
+L 0x53D2 generador_2  Generador: suelta el grupo 2 cuando el jugador se acerca (4 veces)
+L 0x53D4 generador  Suelta el grupo A con el jugador a menos de 0x20; tras 4 se borra
+L 0x53FA lanzador  Con el jugador debajo, a los 10 cuadros suelta 0x7F85
+L 0x5425 lanzador_azar  Suelta 0x8075 a ratos al azar, 10 veces, y se borra
+L 0x545E generador_6  Suelta el grupo 6 con el jugador a mas de 0x14 a la izquierda
+L 0x546C generador_7  Suelta el grupo 7 con el jugador a mas de 0x28
+L 0x547A generador_4  Suelta el grupo 4 con el jugador a mas de 0x14
+L 0x5488 generador_5  Suelta el grupo 5 con el jugador a mas de 0x18 a la derecha
+L 0x5495 genera  Suelta el grupo A; tras 3 se borra
+L 0x54AC generador_8  Suelta el grupo 8 con el jugador cerca en vertical
+L 0x54C1 anima_7fc9  Anima con 0x7FC9 y se borra
+L 0x54C7 anima_7fc6  Anima con 0x7FC6 (con su primer dibujo en (ix+6)) y se borra
+L 0x54D3 anima_7fc3  Anima con 0x7FC3 y se borra
+L 0x54D9 anima_7fc0  Anima con 0x7FC0 y se borra
+L 0x54DF anima_7fbd  Anima con 0x7FBD y se borra
+L 0x54E3 anima_y_borra  Anima con IY y se borra
+L 0x54EB sonido_a777  Sonido 0xA777 y siguiente estado
+L 0x54F0 sonido_a767  Sonido 0xA767 y siguiente estado
+L 0x54F9 visor_llega  El visor llega a su sitio: suelta 0x7FF5 en las fichas de 0xA89D, en la fila del visor
+L 0x551A sube_tres  Tres pasos de animacion soltando 0x7FFB; al tercero, el visor vuelve a su camino
+L 0x5570 rebota_1f  Rebota; al acabar pasa al tipo 0x1F
+L 0x557E rebota_1c  Rebota; al acabar, al tipo 0x1C
+L 0x5584 rebota  Va y vuelve (ix+6 hasta ix+4 y vuelta); Z al acabar
+L 0x55AB despierta_1f  Despierta al objeto del tipo 0x1F
+L 0x55AF despierta_1c  Despierta al objeto del tipo 0x1C
+L 0x55B1 despierta  Despierta al objeto del tipo A de 0xA89D (estado 0)
+L 0x55CC borra_1d  Borra el objeto del tipo 0x1D
+L 0x55D0 borra_22  Borra el objeto del tipo 0x22
+L 0x55D2 borra_tipo  Borra el objeto del tipo A de 0xAB0D
+L 0x55E1 anda_804f  Anda con 0x804F; al acabar, siguiente estado
+L 0x55F1 avanza_2  Avanza 2 puntos con 0x806B hasta el dibujo marcado
+L 0x561E acecha  Acecha: cuando el jugador queda por encima mira hacia el y, tras 20 cuadros, salta (dx 3, dy 2)
+L 0x5670 choca_y_gira  Choques de lado y se da la vuelta
+L 0x5673 gira_si_choca  Si choca por el lado al que mira, se da la vuelta
+L 0x5688 estado_cero  Estado y cuentas a cero
+L 0x5693 espera_cerca  Espera a que el jugador este a menos de 8 en horizontal
+L 0x56AA tira_cada_10  Mira al jugador y cada 10 cuadros le tira 0x809D
+L 0x56DA anda_80a3  Anda con 0x80A3 y pasa al estado siguiente
+L 0x56F2 espera_debajo  Espera escondido a que el jugador pase por debajo 15 cuadros
+L 0x571C cae_2  Se mueve con (ix+6) = 2
+L 0x5727 anda_80c4  Anda con 0x80C4
+L 0x5736 anda_80d8  Anda con 0x80D8; al acabar, estado 1 o 2 segun pise suelo
+L 0x5753 rebota_al_azar  Se mueve y, al chocar, sale en otra direccion al azar
+L 0x579D vuela_hasta_cerca  Vuela hasta chocar o acercarse al jugador
+L 0x57BD cae_y_cambia  Cae; al chocar pasa al tipo 0x15
+B 0x70D6 ===== LA DEMO =====
+L 0x70D6 inicia_demo  La demo desde el principio: la grabacion de 0x714F y el azar a cero
+L 0x70E5 teclas_demo  Las teclas del cuadro: en la demo, las grabadas (cuantos cuadros y teclas); BS la acaba
+C 0x70E5 0x70D0: 1 en la demo
+C 0x70EC en la demo, BS sale
+C 0x70F2 la primera vez
+L 0x7115 sigue_grabacion  Sigue con las teclas grabadas hasta que se acaba su cuenta
+L 0x7126 siguiente_grabada  La siguiente pareja de la grabacion: cuadros y teclas
+D 0x70D0 0x70D6 vars_demo  Variables de la demo: 1 = demo, teclas, cuadros, posicion en la grabacion (2), primera vez
+D 0x714F 0x779B demo  La partida grabada de la demo: parejas (cuadros, teclas de 0xA7A7)
+B 0x8D6D ===== EL MOTOR DE OBJETOS =====
+L 0x8D6D objetos  El manejador de cada objeto en uso, de 0xA87D a la marca 0xFF
+C 0x8D82 0xA7AA = 0xFF (al reaparecer): se corta el cuadro
+L 0x8D93 objeto  Un objeto: los que dependen de estar en pantalla, el manejador de cada cuadro y el de su estado
+C 0x8D96 0xFF en el descriptor: siempre activo
+C 0x8D9A marca distinta de 0: solo cerca de la pantalla
+C 0x8DA5 el descriptor, detras de la marca
+C 0x8DAB el manejador de cada cuadro
+C 0x8DAF si ha cambiado de tipo, nada mas
+C 0x8DB9 sin estado: el arranque
+L 0x8DDC cada_cuadro  El manejador de cada cuadro del tipo (salvo con el bit 5)
+L 0x8DEF salta_hl  jp (hl)
+L 0x8DF0 cerca_de_pantalla  Si esta cerca de la pantalla, sigue; si no, se aparca
+L 0x8DFE aparca_objeto  Se aparca: si es de los que se aparcan, su entrada de 0xAB5E vuelve a tener sus datos y la ficha se borra
+L 0x8E41 su_aparcado  HL = la entrada de aparcados del objeto (Z si no tiene)
+L 0x8E4A a_la_vista  Cy si la X HL esta fuera de la pantalla mas A a cada lado (0xA7EB, 0x40 de ancho)
+L 0x8E6E descriptor  IY = el descriptor del tipo del objeto IX
+L 0x8E71 descriptor_l  IY = el descriptor del tipo L (0x79BD + 7*L), A = su marca
+L 0x8E86 anima_o_sale  Anima con IY; si no ha acabado, vuelve; si ha acabado y no es dibujo marcado, sale de quien llama
+L 0x8E8F sale_dos  Sale tambien de quien llama
+L 0x8E91 anda  Anima con IY y se mueve (dy, dx de la animacion); choques de lado si se mueve
+L 0x8EB0 salto  Salto de C pasos: sube con dy de la animacion y baja despues; Cy al pisar suelo
+L 0x8F28 salto_largo  Salto hacia delante: sube y, sin suelo, cae
+L 0x8F6A vuela  Vuela (ix+4) pasos con dy/dx de la animacion
+L 0x8F8F anda_y_gira  Anda y se da la vuelta al chocar
+L 0x8FAC sube_baja  Va hacia el jugador (0x4851) (ix+4) pasos
+L 0x8FD9 persigue_paso  Persigue al jugador un paso
+L 0x8FF3 anima_lado  Anima con la animacion del lado al que mira
+L 0x8FF8 mueve_tramos  Se mueve por los tramos de la animacion (cuantos, dy, dx), en bucle
+L 0x9019 cae_lado  Cae hacia el lado; al llegar al suelo, deja de caer
+L 0x9066 dx_lado  dx = A (negativo si mira a la izquierda) y mueve
+L 0x9074 tramo  El tramo A de la animacion: pasos, dy y dx (0xFF: vuelta a empezar)
+L 0x90AD anima_vy  Anima segun vaya hacia arriba o abajo
+L 0x90B5 anima_mira  La animacion del lado (C + 2 si mira a la izquierda)
+L 0x90BD anima_c  La animacion C del descriptor IY (velocidad, primer y ultimo dibujo)
+L 0x90D4 mueve  Mueve el objeto dx, dy (guarda donde estaba en 0xA7B6 y 0xA7B8)
+L 0x90F7 extiende  BC = C con signo
+L 0x90FE a_cifras  HL en 5 cifras en 0xA7D1 (decenas de mil a unidades) y 0xFF detras
+L 0x9148 escribe_numero  Escribe el numero HL en (C, B)
+L 0x9155 escribe_cifras  Escribe las cifras de IX hasta la marca 0xFF, de dos en dos columnas
+B 0x916D ===== LA PRESENTACION =====
+L 0x916D presentacion  La presentacion: el minijuego de los logotipos con el letrero; vuelve con ENTER, BS (demo) o al acabar el tiempo
+C 0x9171 la barra del marcador vacia
+C 0x9176 la zona: 16 x 28 caracteres
+C 0x9185 el minijuego
+C 0x91A3 objetos a cero y la zona del color elegido
+C 0x91A9 los 8 objetos del principio
+C 0x91AC la musica
+L 0x91AF presentacion_acaba  Deja correr los objetos hasta que no queda ninguno del tipo 0x32
+L 0x91D2 minijuego  El minijuego: el letrero, 120 de tiempo, los 12 logotipos, el texto "TIEMPO" y el titulo
+C 0x91D5 0x78 = 120 segundos
+C 0x91DD el cursor y su ficha
+C 0x91E8 12 logotipos
+C 0x91EF "TIEMPO" en la zona
+C 0x91F5 el titulo grande
+L 0x91FE minijuego_cuadro  Un cuadro: teclas, el truco CHARLY, objetos, letrero, cada 4 interrupciones; ENTER partida, BS demo
+C 0x9230 ENTER
+C 0x9237 BS: la demo
+L 0x9244 a_jugar  Sin demo
+L 0x9249 tiempo_minijuego  Cada 50 cuadros un segundo menos en el minijuego, en dos cifras
+L 0x926B titulo_grande  El titulo grande: el texto de 0x98D5 (11 filas de 14) en letras de 0x94D5 y su espejo, con sus colores (0x9645)
+L 0x92C5 letra_titulo  HL = el dibujo de la letra del titulo (0x94D5), o el blanco
+L 0x92E0 color_titulo  HL = los colores de la letra (0x9645), o los del blanco (0x92FB)
+L 0x9303 logotipos  Crea 12 logotipos (tipo 0x26) en sitios al azar
+L 0x931E logotipo  Cada logotipo: cambia de direccion al azar cada pocos cuadros
+L 0x9330 hacia_el_centro  dx y dy para que vaya hacia dentro de la zona
+L 0x9358 sitio_al_azar  Una posicion al azar en la zona y una cuenta
+L 0x937C crea_27  A veces (al azar < 10) crea un objeto 0x27
+L 0x9390 crea_31  A veces (al azar >= 0xF5) crea un objeto 0x31
+L 0x93A2 crea_al_azar  Crea el objeto A en una ficha libre, en un sitio al azar y alejandose
+L 0x93CC anima_998a  Anima con 0x998A
+L 0x93D2 anima_998d  Anima con 0x998D
+L 0x93D6 anima_y_golpe  Anima; al dibujo marcado, si esta fuera se borra; si no, siguiente estado y sonido 0xA460
+L 0x93FD destello  Los colores de la lista de 0x9168 en la zona, uno por cuadro; al acabar una vida menos
+L 0x9422 cursor  El cursor del minijuego: se mueve con las flechas y, al pulsar disparo, tira (0x7FF5)
+L 0x945F cursor_sitio  El cursor en la ventana que se mueve
+L 0x9470 cursor_arriba  Ventana 3 arriba
+L 0x947B cursor_abajo  Ventana 3 abajo (hasta 0x50)
+L 0x9488 cursor_izquierda  Ventana 2 a la izquierda
+L 0x9493 cursor_derecha  Ventana 2 a la derecha (hasta 0x80)
+L 0x94A0 objetos_presentacion  Los 8 objetos de la presentacion (0x80F6, 6 bytes)
+L 0x94C1 cuenta_y_sigue  Baja la cuenta y, a 0, siguiente estado
+L 0x94C9 fuera_y_borra  Fuera de pantalla se borra; si no, se mueve
+D 0x9168 0x916D destellos  Colores del destello del minijuego (0xFF acaba)
+L 0x01E9 crea_objetos_desde  Crea los objetos de la lista IY a partir de la ficha IX
+L 0x0406 musica_hl  Toca la musica con el guion HL en el canal 0 y el de 0xA746 en los otros dos
+L 0x779B e_jugador_salta_7ea6  Estado (tipo 0 estado 1): animacion 0x7EA6 y salta a jugador_salta
+L 0x77A2 e_jugador_salta_2_7ebc  Estado (tipo 0 estado 2): animacion 0x7EBC y salta a jugador_salta_2
+L 0x77A9 e_jugador_cae_salto_7ec7  Estado (tipo 0 estado 3): animacion 0x7EC7 y salta a jugador_cae_salto
+L 0x77B0 e_jugador_cae_7ecc  Estado (tipo 0 estado 4): animacion 0x7ECC y salta a jugador_cae
+L 0x77B7 e_jugador_agachado_7ed1  Estado (tipo 0 estado 5): animacion 0x7ED1 y salta a jugador_agachado (bit 2,(ix+001h); jp z,jugador_agachado)
+L 0x77C9 e_jugador_sube_borde_7ed7  Estado (tipo 0 estado 6): animacion 0x7ED7 y salta a jugador_sube_borde (bit 2,(ix+001h); jp z,jugador_sube_borde)
+L 0x77DB e_jugador_tocado_7ee1  Estado (tipo 0 estado 7): animacion 0x7EE1 y salta a jugador_tocado
+L 0x77E2 e_jugador_colgado_7ee4  Estado (tipo 0 estado 8): animacion 0x7EE4 y salta a jugador_colgado
+L 0x77E9 e_jugador_lanza_7ee9  Estado (tipo 0 estado 9): animacion 0x7EE9 y salta a jugador_lanza
+L 0x77F0 e_jugador_espera_7eee  Estado (tipo 0 estado 10): animacion 0x7EEE y salta a jugador_espera
+L 0x77F7 e_jugador_golpe_7ef1  Estado (tipo 0 estado 11): animacion 0x7EF1 y salta a jugador_golpe
+L 0x77FE e_jugador_muere_al_caer_7f0b  Estado (tipo 0 estado 12): animacion 0x7F0B y salta a jugador_muere_al_caer
+L 0x7805 e_jugador_cae_vacio_7805  Estado (tipo 0 estado 13): salta a jugador_cae_vacio
+L 0x7808 e_jugador_muere_vacio_7f16  Estado (tipo 0 estado 14): animacion 0x7F16 y salta a jugador_muere_vacio
+L 0x780F e_jugador_muere_vacio_7f30  Estado (tipo 0 estado 16): animacion 0x7F30 y salta a jugador_muere_vacio
+L 0x7816 e_visor_objeto_7f51  Estado (tipo 1 estado 1): animacion 0x7F51 y salta a visor_objeto (ld a,(0a7c5h); or a; jp z,visor_objeto)
+L 0x7828 e_nada_7828  Estado (tipo 0 estado 15): nada
+L 0x7829 e_anda_y_suelta_8156  Estado (tipo 2 estado 1): animacion 0x8156 y salta a anda_y_suelta
+L 0x7830 e_cae_al_suelo_7830  Estado (tipo 7 estado 1): salta a cae_al_suelo
+L 0x7833 e_anda_y_suelta_3_8169  Estado (tipo 7 estado 2): animacion 0x8169 y salta a anda_y_suelta_3
+L 0x783A e_anima_y_pasa_7f8b  Estado (tipo 8 estado 1): animacion 0x7F8B y salta a anima_y_pasa (set 1,(ix+000h))
+L 0x7845 e_golpea_7845  Estado (tipo 8 estado 2): salta a golpea (ld hl,07f95h; ld de,07f9bh)
+L 0x784E e_anima_y_vuelve_7f90  Estado (tipo 8 estado 3): animacion 0x7F90 y salta a anima_y_vuelve (ld (ix+005h),0ffh)
+L 0x7859 e_sube_y_baja_8164  Estado (tipo 9 estado 1): animacion 0x8164 y salta a sube_y_baja (ld (ix+004h),0ffh)
+L 0x7864 e_anda_y_borra_8177  Estado (tipo 10 estado 1): animacion 0x8177 y salta a anda_y_borra
+L 0x786B e_vuela_hasta_chocar_7fa1  Estado (tipo 11 estado 1): animacion 0x7FA1 y salta a vuela_hasta_chocar
+L 0x7872 e_anda_y_sigue_8182  Estado (tipo 12 estado 1): animacion 0x8182 y salta a anda_y_sigue (ld c,00ah)
+L 0x787B e_sube_y_baja_8182  Estado (tipo 12 estado 2): animacion 0x8182 y salta a sube_y_baja
+L 0x7882 e_anda_y_sigue_8196  Estado (tipo 15 estado 1): animacion 0x8196 y salta a anda_y_sigue
+L 0x7889 e_vuela_y_borra_8196  Estado (tipo 15 estado 2): animacion 0x8196 y salta a vuela_y_borra
+L 0x7890 e_sube_c_7fa6  Estado (tipo 16 estado 1): animacion 0x7FA6 y salta a sube_c
+L 0x7897 e_baja_c_7fa6  Estado (tipo 16 estado 2): animacion 0x7FA6 y salta a baja_c
+L 0x789E e_anda_hacia_7faf  Estado (tipo 17 estado 1): animacion 0x7FAF y salta a anda_hacia
+L 0x78A5 e_anima_y_pasa_7fcf  Estado (tipo 24 estado 1): animacion 0x7FCF y salta a anima_y_pasa
+L 0x78AC e_golpea_78ac  Estado (tipo 24 estado 2): salta a golpea (ld hl,07fdfh; ld de,07fd9h)
+L 0x78B5 e_anima_y_vuelve_7fd4  Estado (tipo 24 estado 3): animacion 0x7FD4 y salta a anima_y_vuelve (ld (ix+005h),000h)
+L 0x78C0 e_avanza_3_7fe5  Estado (tipo 26 estado 1): animacion 0x7FE5 y salta a avanza_3
+L 0x78C7 e_anima_cuenta_7fea  Estado (tipo 26 estado 2): animacion 0x7FEA y salta a anima_cuenta
+L 0x78CE e_salta_hacia_8001  Estado (tipo 28 estado 1): animacion 0x8001 y salta a salta_hacia (ld (iy+009h),004h; ld (iy+00ah),001h)
+L 0x78DD e_solo_anima_800c  Estado (tipo 28 estado 2): animacion 0x800C y salta a solo_anima
+L 0x78E4 e_salto_y_cero_8001  Estado (tipo 28 estado 3): animacion 0x8001 y salta a salto_y_cero (ld (iy+009h),008h; ld (iy+00ah),000h)
+L 0x78F3 e_salto_y_cero_8001_78f3  Estado (tipo 28 estado 4): animacion 0x8001 y salta a salto_y_cero (ld (iy+009h),006h; ld (iy+00ah),002h)
+L 0x7902 e_tira_si_cerca_801d  Estado (tipo 31 estado 1): animacion 0x801D y salta a tira_si_cerca
+L 0x7909 e_anima_y_pasa_801d  Estado (tipo 31 estado 2): animacion 0x801D y salta a anima_y_pasa
+L 0x7910 e_vuela_cuenta_8031  Estado (tipo 31 estado 3): animacion 0x8031 y salta a vuela_cuenta
+L 0x7917 e_anima_y_pasa_805a  Estado (tipo 32 estado 1): animacion 0x805A y salta a anima_y_pasa
+L 0x791E e_tira_lado_791e  Estado (tipo 32 estado 2): salta a tira_lado (ld hl,0805fh; ld de,08065h; ld (ix+005h),003h)
+L 0x792B e_cae_al_suelo_792b  Estado (tipo 32 estado 3): salta a cae_al_suelo
+L 0x792E e_nada_792e  Estado (tipo 32 estado 4): nada (set 2,(ix+000h))
+L 0x7933 e_sube_baja_8070  Estado (tipo 33 estado 1): animacion 0x8070 y salta a sube_baja
+L 0x793A e_gira_si_choca_808c  Estado (tipo 36 estado 1): animacion 0x808C y salta a gira_si_choca (call vuela_cuenta)
+L 0x7944 e_choca_y_gira_808c  Estado (tipo 36 estado 2): animacion 0x808C y salta a choca_y_gira (call anima_y_mueve)
+L 0x794E e_sube_5_8093  Estado (tipo 37 estado 1): animacion 0x8093 y salta a sube_5
+L 0x7955 e_baja_5_8093  Estado (tipo 37 estado 2): animacion 0x8093 y salta a baja_5
+L 0x795C e_atrapa_8093  Estado (tipo 37 estado 3): animacion 0x8093 y salta a atrapa
+L 0x7963 e_sube_y_cambia_80a3  Estado (tipo 41 estado 1): animacion 0x80A3 y salta a sube_y_cambia
+L 0x796A e_anima_suelta_80b8_80ae  Estado (tipo 42 estado 1): animacion 0x80AE y salta a anima_suelta_80b8
+L 0x7971 e_anima_y_esconde_80b3  Estado (tipo 42 estado 2): animacion 0x80B3 y salta a anima_y_esconde
+L 0x7978 e_cae_al_suelo_7978  Estado (tipo 47 estado 1): salta a cae_al_suelo
+L 0x797B e_se_gira_al_jugador_80f1  Estado (tipo 47 estado 2): animacion 0x80F1 y salta a se_gira_al_jugador
+L 0x7982 e_salto_y_cero_80e6  Estado (tipo 47 estado 3): animacion 0x80E6 y salta a salto_y_cero
+L 0x7989 e_anda_y_sigue_81a4  Estado (tipo 58 estado 1): animacion 0x81A4 y salta a anda_y_sigue
+L 0x7990 e_vuela_hacia_81a4  Estado (tipo 58 estado 2): animacion 0x81A4 y salta a vuela_hacia
+L 0x7997 e_vuela_y_tira_81af  Estado (tipo 58 estado 3): animacion 0x81AF y salta a vuela_y_tira
+L 0x799E e_anda_y_tira_81b6  Estado (tipo 54 estado 1): animacion 0x81B6 y salta a anda_y_tira
+L 0x79A5 e_estalla_8137  Estado (tipo 55 estado 1): animacion 0x8137 y salta a estalla
+L 0x79AC e_anda_y_borra_81c4  Estado (tipo 61 estado 1): animacion 0x81C4 y salta a anda_y_borra (set 1,(ix+001h))
+C 0x4449 byte 32 de la fila: su mitad alta sale a la izquierda y entra la baja del de la derecha (A empieza a 0)
+C 0x4452 un byte mas
+C 0x4454 al byte de al lado (la fila no cruza de pagina)
+C 0x445B un byte mas
+C 0x4460 al byte de al lado (la fila no cruza de pagina)
+C 0x4464 un byte mas
+C 0x446C al byte de al lado (la fila no cruza de pagina)
+C 0x446D un byte mas
+C 0x4476 un byte mas
+C 0x4478 al byte de al lado (la fila no cruza de pagina)
+C 0x447F un byte mas
+C 0x4484 al byte de al lado (la fila no cruza de pagina)
+C 0x4488 un byte mas
+C 0x4490 al byte de al lado (la fila no cruza de pagina)
+C 0x4491 un byte mas
+C 0x449A un byte mas
+C 0x449C al byte de al lado (la fila no cruza de pagina)
+C 0x44A3 un byte mas
+C 0x44A8 al byte de al lado (la fila no cruza de pagina)
+C 0x44AB byte 1 de la fila: su mitad baja sale a la derecha y entra la alta del de la izquierda (A empieza a 0)
+C 0x44B4 un byte mas
+C 0x44B6 al byte de al lado (la fila no cruza de pagina)
+C 0x44BD un byte mas
+C 0x44C2 al byte de al lado (la fila no cruza de pagina)
+C 0x44C6 un byte mas
+C 0x44CE al byte de al lado (la fila no cruza de pagina)
+C 0x44CF un byte mas
+C 0x44D8 un byte mas
+C 0x44DA al byte de al lado (la fila no cruza de pagina)
+C 0x44E1 un byte mas
+C 0x44E6 al byte de al lado (la fila no cruza de pagina)
+C 0x44EA un byte mas
+C 0x44F2 al byte de al lado (la fila no cruza de pagina)
+C 0x44F3 un byte mas
+C 0x44FC un byte mas
+C 0x44FE al byte de al lado (la fila no cruza de pagina)
+C 0x4505 un byte mas
+C 0x450A al byte de al lado (la fila no cruza de pagina)
+C 0x9A14 fila 1
+C 0x9A18 fila 2
+C 0x9A1C fila 3
+C 0x9A20 fila 4
+C 0x9A24 fila 5
+C 0x9A28 fila 6
+C 0x9A2C fila 7
+C 0x9A30 fila 8
+C 0x9A65 fila 1: lo de debajo con la mascara
+C 0x9A6D y el dibujo encima
+C 0x9A75 fila 2: lo de debajo con la mascara
+C 0x9A7D y el dibujo encima
+C 0x9A85 fila 3: lo de debajo con la mascara
+C 0x9A8D y el dibujo encima
+C 0x9A95 fila 4: lo de debajo con la mascara
+C 0x9A9D y el dibujo encima
+C 0x9AA5 fila 5: lo de debajo con la mascara
+C 0x9AAD y el dibujo encima
+C 0x9AB5 fila 6: lo de debajo con la mascara
+C 0x9ABD y el dibujo encima
+C 0x9AC5 fila 7: lo de debajo con la mascara
+C 0x9ACD y el dibujo encima
+C 0x9AD5 fila 8: lo de debajo con la mascara
+C 0x9ADD y el dibujo encima
+C 0x9AE2 fila 1: lo de debajo con la mascara
+C 0x9AE6 y el dibujo encima
+C 0x9AEE fila 2: lo de debajo con la mascara
+C 0x9AF2 y el dibujo encima
+C 0x9AFA fila 3: lo de debajo con la mascara
+C 0x9AFE y el dibujo encima
+C 0x9B06 fila 4: lo de debajo con la mascara
+C 0x9B0A y el dibujo encima
+C 0x9B12 fila 5: lo de debajo con la mascara
+C 0x9B16 y el dibujo encima
+C 0x9B1E fila 6: lo de debajo con la mascara
+C 0x9B22 y el dibujo encima
+C 0x9B2A fila 7: lo de debajo con la mascara
+C 0x9B2E y el dibujo encima
+C 0x9B36 fila 8: lo de debajo con la mascara
+C 0x9B3A y el dibujo encima
+C 0x431B la columna de pantalla en medias columnas: el desplazamiento / 2 + DE
+C 0x4323 C = la columna de caracteres (su bit 0: el caracter izquierdo o derecho del bloque)
+C 0x4329 / 8: el byte de variantes de esa columna
+C 0x433D el bit de la columna dentro del byte (tabla de 0x4418)
+C 0x4343 la tabla de bits de 0x4418
+L 0x434E bloque_de_columna  Los 8 bloques de la columna, de arriba abajo: dos caracteres por bloque en la tira
+C 0x434F los dos caracteres del bloque
+C 0x4352 el de arriba
+C 0x4355 el de abajo (0x22 mas alla en la tira)
+C 0x4358 la fila siguiente del mapa
+C 0x435C dos filas mas en la tira
+C 0x4361 y en las variantes
+C 0x436A el bloque A
+C 0x4375 con la variante puesta, los bloques de 0x100 en adelante
+L 0x4376 bloque_4  4 bytes por bloque: 0x67D7 + 4*A; con la columna impar, el de la derecha
+C 0x437B 0x67D7: los bloques (arriba-izq, arriba-der, abajo-izq, abajo-der)
+L 0x4381 bloque_dos  E = el caracter de arriba y D = el de abajo
+C 0x9EB1 los registros normales
+C 0x9EB9 y los alternativos
+C 0x9EC6 todo de vuelta
+C 0x9ED4 y vuelve al juego (la KEYINT de la BIOS ya ha dejado ei)
+C 0x9A32 IY = el bufer
+L 0x9A39 letra_media_fila  Una fila de la letra corrida 4 pixeles
+C 0x9A3F la fila de la letra con las mitades cambiadas
+C 0x9A48 su mitad izquierda va a la derecha del primer byte
+C 0x9A55 su mitad derecha a la izquierda del segundo
+C 0x9A58 la fila siguiente del bufer
+C 0x4229 media columna de la tira par o impar
+C 0x4237 la fila: media columna en el bufer
+L 0x4244 pinta_columna_par  Columna par: entera o girada segun el bufer
+C 0x4250 el caracter de la tira
+C 0x4255 8 bytes por caracter, desde 0x856C
+C 0x425D lo pinta con su mascara
+C 0x4260 el caracter de debajo en la tira (0x22)
+C 0x426A 8 filas de pixeles mas abajo en el bufer
+C 0x426E uno menos
+C 0x4276 el caracter de la tira
+C 0x427B desde 0x856C
+C 0x4283 con las mitades cambiadas
+C 0x4286 el de debajo en la tira
+C 0x4290 8 filas mas abajo
+C 0x429B media columna impar: corrido
+L 0x42A7 pinta_columna_sin_mascara  Los caracteres de la columna, copiados tal cual
+C 0x42A8 el caracter
+C 0x42B1 copiado
+C 0x42B4 el de debajo
+C 0x42BE 8 filas mas abajo
+L 0x42C8 pinta_columna_media  Los caracteres de la columna corridos medio caracter
+C 0x42C9 el caracter
+C 0x42D2 corrido 4 pixeles
+C 0x42D5 el de debajo
+C 0x42DF 8 filas mas abajo
+C 0x42E9 la tira de caracteres, desde la columna 1
+C 0x42ED 16 filas de caracteres
+L 0x42F2 pinta_fondo_fila  Una fila de 32 caracteres
+L 0x42F5 pinta_fondo_caracter  Un caracter de la tira al bufer
+C 0x42FA sus 8 bytes
+C 0x4303 copiados al bufer
+C 0x4309 el siguiente byte del bufer
+C 0x430D 8 filas de pixeles mas abajo
+C 0x4315 la tira tiene 34 caracteres por fila
+C 0x9FFB el caracter por 8
+C 0x9FFD + los dibujos del marco
+C 0xA007 8 bytes de dibujo
+C 0xA00B y la tabla de colores (0x2000 mas alla)
+C 0xA012 + los colores del marco
+C 0xA015 8 bytes de color
+C 0x3EE7 sin girar
+C 0x3EEB la tabla del tipo (palabra en 0x041B + 2*L)
+C 0x3EF3 la palabra del dibujo C
+C 0x3EFC bit 7 de la direccion: girado
+C 0x3F07 el alto
+C 0x3F09 el ancho, con su bit 7
+C 0x3F10 el dibujo empieza detras
+C 0x4010 girado?
+C 0x4017 media columna impar?
+L 0x401D pinta_par  Media columna par: la mitad baja del dibujo hace de mascara para la alta
+C 0x401D la mascara, en la mitad alta
+C 0x4025 borra lo que tapa
+C 0x4027 y pone el dibujo
+L 0x4030 pinta_impar  Media columna impar: la mascara y el dibujo en la mitad baja
+C 0x4030 la mascara
+C 0x4034 borra lo que tapa
+C 0x4036 el dibujo, a la mitad baja
+C 0x403E pone el dibujo
+C 0x4044 la tabla que da la vuelta a cada byte (0x472C)
+L 0x404E pinta_par_girada  Girada, media columna par: el byte se busca en la tabla (escribe el desplazamiento en el propio codigo)
+C 0x404F el byte del dibujo hace de desplazamiento de las dos instrucciones de abajo
+C 0x4055 el byte dado la vuelta
+C 0x4067 hacia atras: el dibujo girado se lee del final
+L 0x406C pinta_impar_girada  Girada, media columna impar
+C 0x406D tambien aqui se escribe en el codigo
+C 0x4073 dado la vuelta
+C 0x9E72 Cy: la otra mitad
+C 0x9E77 la columna derecha conserva su mitad izquierda
+C 0x9E7C y recibe la mitad derecha de la letra
+C 0x9E81 fila siguiente
+C 0x9E8D conserva su mitad izquierda
+C 0x9E92 la mitad izquierda de la letra, a la derecha
+C 0x9E9B fila siguiente
+C 0x0256 la marca (0x80 izquierda, 0x40 derecha)
+C 0x0258 el numero de ficha
+C 0x025A tipo
+C 0x025F Y
+C 0x0264 X
+C 0x3BD6 la columna del rectangulo
+C 0x3BD9 el fondo avanza o retrocede
+C 0x3BDD la columna corrida
+C 0x3BDE fuera de la zona
+C 0x3BE1 lo que se sale por la derecha
+C 0x3BEB lo que queda dentro
+L 0x3BF7 restaura_atras  El fondo ha retrocedido: lo que se sale por la izquierda
+C 0x3BFB se sale entero?
+C 0x3BFD desde la columna 0
+C 0x9B6E un byte de cada fila del bufer: el caracter, de arriba abajo
+C 0x9B72 32 bytes mas alla
+L 0x9B6A vuelca_caracter  Los 8 bytes de un caracter de la zona de juego
+C 0x9B76 la siguiente columna del bufer
+C 0x3C0A la fila en multiplos de 8
+C 0x3C10 empieza a mitad de caracter: una fila de caracteres mas
+L 0x3C1A restaura_desde  Desde la fila y columna del rectangulo, las filas que caben en las 16 de la zona
+C 0x3C1B la direccion en el bufer
+C 0x3C1F en filas de caracteres
+C 0x3C25 las que caben
+L 0x3C35 restaura_tira  Repinta desde la tira de caracteres del fondo (0xC501, 0x22 por fila)
+C 0x3C3B media columna
+C 0x3C5B empieza en media columna: una columna corrida primero
+L 0x3C7B restaura_enteras  Sigue de dos en dos medias columnas
+L 0x3C7F restaura_dos  Dos medias columnas del rectangulo
+C 0x3C82 queda una: la ultima, corrida
+C 0x3C89 dos medias columnas
+C 0x3C98 dos menos
+L 0x3CA0 restaura_ultima  La ultima media columna
+C 0x47C1 la semilla
+C 0x47C8 por 0xFD... resta y arrastra
+C 0x47D6 sin desbordar
+L 0x47DB guarda_azar  Guarda la semilla nueva y da su byte bajo
+C 0x8E4A A puntos a cada lado
+C 0x8E4E el borde izquierdo de la pantalla
+L 0x8E59 a_la_vista_der  El margen izquierdo en BC y el derecho (64 de pantalla + A) en DE
+C 0x8E62 64 medias columnas de pantalla
+C 0x8E66 por la izquierda: Cy
+C 0x8E6A por la derecha
+C 0x8E71 L * 7
+C 0x8E7B + los descriptores
+C 0x8E82 la marca del tipo
+C 0x3E63 la direccion de la fila del marcador (tabla de 0x450C)
+C 0x3E6E media columna impar
+L 0x3E76 direccion_vram_col  + 8 por columna
+C 0x3E84 + el origen de la banda
+C 0x3E8A la fila 0x81 en adelante esta en el marcador
+C 0x3E90 fila * 32
+C 0x3E98 la columna, en medias columnas
+L 0x3E9E direccion_bufer_col  + la columna + 0xB000
+C 0x9C33 la tabla de colores de la zona: 6 filas de caracteres desde 0x2648
+L 0x9C38 colores_fila  0x70 bytes de color de una fila
+L 0x9C4B colores_byte  Un byte de color
+C 0x9C50 la fila siguiente (256 bytes)
+C 0x9CA4 la direccion de escritura
+C 0x9CB0 tiempo para el VDP
+C 0x9CB3 el dato
+C 0x4157 de medio en medio
+C 0x415E bytes enteros, y medio si es impar
+C 0x4168 desde 0xB000 + A
+C 0x4172 0x1000 - A bytes
+C 0x417D las 128 filas del bufer
+C 0x4185 desde el ultimo byte de la fila
+C 0x4194 cuanto retrocede
+C 0x41AB desde el final del bufer
+C 0x41B7 0x0F00 + (0x100 - A)
+L 0x9104 cifra_10000  Cuenta las decenas de mil
+L 0x9110 cifra_1000  Cuenta los millares
+L 0x911D cifra_100  Cuenta las centenas
+L 0x9129 cifra_10  Cuenta las decenas; lo que queda son las unidades
+C 0x9130 las cinco cifras en 0xA7D1
+C 0x9143 0xFF: fin
+C 0x4A80 HL = la ficha
+C 0x4A86 16 bytes a cero
+C 0x4A8F en uso
+C 0x4A97 dy: la Y del objeto + el primer byte
+C 0x4A9E la X + el segundo (con signo)
+C 0x4AAB vy
+C 0x4AAF vx
+C 0x4AB3 mira a la izquierda si vx es negativa
+L 0x4AC8 crea_tipo  El tipo y el dibujo del objeto creado
+C 0x4AC9 tipo
+C 0x4ACD dibujo
+L 0x4D99 grupo_uno  Cada objeto del grupo, separados por la cuenta (ix+4)
+C 0x4D9C creado
+C 0x4D9F no se pinta hasta que salga
+C 0x4DA3 mira hacia el jugador
+C 0x4DB0 su retraso
+C 0x4DB7 la ficha siguiente
+L 0x4DCE grupo_mira  Mira si alguna de las fichas del grupo esta en uso
+C 0x4DD5 cuantos, la primera ficha y la separacion
+C 0x8DCB el estado, desde 1
+C 0x8DCC la tabla de estados del tipo
+C 0x8DD5 2 bytes por estado
+C 0x8DD7 la direccion del manejador
+L 0x9EDE tecla_de_color  Mira una tecla de la tabla
+C 0x9EE7 pulsada?
+L 0x9EF6 elige_color  El color de la tecla pulsada
+C 0x9F04 el 0
+C 0x9F07 el color actual
+C 0x9F0C se queda el fondo
+C 0x9F10 se une
+C 0x9F17 se queda el dibujo
+C 0x9F1B el color va al fondo
+C 0x9155 0xFF: fin
+C 0x915A a su letra
+C 0x915D en la posicion (B, C)
+C 0x9162 dos medias columnas mas alla
+C 0xA035 cuantos
+C 0xA03A desde DE
+C 0xA03C el primero a cero
+C 0xA040 y se arrastra
+C 0x3D07 (B-1) * 5
+C 0x3D0F dentro de la lista
+C 0x9D09 una fila del bufer: 32 bytes
+C 0x9D10 el siguiente byte del caracter
+C 0x9D14 al pasar de 8: el caracter de la derecha
+L 0x9FDD marco_fila  Una fila de 32 caracteres del marco
+L 0x9FE0 marco_caracter  Un caracter del marco
+L 0x9FEC marco_siguiente  El siguiente caracter: 8 bytes mas en la VRAM
+L 0x3D3F pinta_pieza  Una pieza del dibujo compuesto: su posicion relativa y su dibujo
+C 0x3D45 dx, o el dx girado si el objeto mira al otro lado
+C 0x3D4F dy + la Y del objeto
+C 0x3D5F dx + la X del objeto
+C 0x3D69 el dibujo de la pieza
+C 0x3D6F girado si una y otra cosa no coinciden
+C 0x3D78 su alto y su ancho
+C 0x3D7C la pinta
+C 0x3D84 la siguiente (5 bytes; hacia atras si el objeto esta girado)
+C 0x9F40 la direccion de escritura
+C 0x9F4B tiempo para el VDP
+L 0x9F4D copia_vram_byte  Copia un byte
+C 0x92C5 la letra menos '0'
+C 0x92CD el espacio: el blanco de 0x856C
+L 0x92D2 letra_titulo_dib  8 bytes por letra, desde 0x94D5
+L 0x92DC letra_titulo_sig  La siguiente letra del texto
+C 0x92E0 la letra menos '0'
+C 0x92E8 el espacio: los colores de 0x92FB
+L 0x92ED color_titulo_dib  8 bytes por letra, desde 0x9645
+L 0x92F7 color_titulo_sig  La siguiente letra
+D 0x92FB 0x9303 colores_blanco  Los colores del espacio del titulo
+C 0x99C4 para las cifras
+C 0x99CA la tabla de cifras: desde '0'
+C 0x99CF * 8
+C 0x99D5 las letras, desde 'A'
+L 0x9A07 vram_8_bucle  Los 8 bytes
+C 0x9BA3 el registro
+C 0x9BA6 el valor
+C 0xA055 la musica de este cuadro
+C 0xA058 en la cinta: 0xFF; al arrancar, lo que tenia H.TIMI (en un MSX sin nada: ret)
+C 0xA05D y vuelve a la KEYINT
+L 0x4ADD libre_mira  Mira si la ficha esta en uso
+C 0x4AE6 ninguna libre
+L 0x9B59 vuelca_fila  Una fila de 30 caracteres de la zona
+C 0x9B7B la fila siguiente: 8 filas mas en el bufer y 256 bytes en la VRAM
+C 0x3C8F vuelve la columna y su sitio
+C 0x3C92 la siguiente media columna doble del bufer
+C 0x3C93 y de la tira
+C 0x9C3A 0x70 bytes por fila
+C 0x9C3E la direccion de escritura, en dos mitades
+C 0x9C48 tiempo para el VDP
+C 0x9C4D el siguiente byte
+C 0x4175 BC = 0x1000 - A
+C 0x417A el bufer entero A bytes atras
+C 0x41BD hacia atras: el bufer A bytes adelante
+C 0x912E deshace la ultima resta: las unidades en L
+C 0x9134 decenas de mil
+C 0x9137 millares
+C 0x913A centenas
+C 0x913D decenas
+C 0x9140 unidades
+C 0x4A84 el primer byte a cero
+C 0x4A8C y los 15 de detras
+C 0x4A8E vuelve DE, HL y BC
+C 0x9EE1 la mascara
+C 0x9EE4 la fila
+C 0x9EEC la tecla siguiente (2 bytes)
+C 0x9EF3 hasta las 9
+C 0x9FED la VRAM del caracter de la derecha
+C 0x9FF1 el siguiente del mapa
+C 0x9FF9 con las interrupciones otra vez
+C 0x9F4E al VDP
+C 0x9F51 uno menos
+C 0x9F56 las interrupciones otra vez
+C 0x9104 una decena de mil mas
+C 0x9109 se ha pasado: deshace la resta
+C 0x910B ahora los millares (1000)
+C 0x9110 un millar mas
+C 0x9115 deshace la ultima resta
+C 0x9118 ahora las centenas (100)
+C 0x911D una centena mas
+C 0x9122 deshace la ultima resta
+C 0x9124 ahora las decenas (10)
+C 0x9129 una decena mas
+C 0x92D2 la letra
+C 0x92D5 * 8
+C 0x92D8 + los dibujos de las letras del titulo
+C 0x92DC el texto avanza
+C 0x92ED la letra
+C 0x92F0 * 8
+C 0x92F3 + los colores de las letras del titulo
+C 0x92F7 el texto avanza
+C 0x4381 el caracter de arriba
+C 0x4384 el de abajo (2 bytes mas alla)
+C 0x9A08 al VDP
+C 0x9A0B ocho veces
+C 0x9A68 las dos mitades cambiadas (4 rlca)
+C 0x9A6C lo que pinta
+C 0x9A6F el siguiente byte del dibujo
+C 0x9A73 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9A77 el byte del dibujo
+C 0x9A78 las dos mitades cambiadas (4 rlca)
+C 0x9A7C lo que pinta
+C 0x9A7F el siguiente byte del dibujo
+C 0x9A83 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9A87 el byte del dibujo
+C 0x9A88 las dos mitades cambiadas (4 rlca)
+C 0x9A8C lo que pinta
+C 0x9A8F el siguiente byte del dibujo
+C 0x9A93 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9A97 el byte del dibujo
+C 0x9A98 las dos mitades cambiadas (4 rlca)
+C 0x9A9C lo que pinta
+C 0x9A9F el siguiente byte del dibujo
+C 0x9AA3 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9AA7 el byte del dibujo
+C 0x9AA8 las dos mitades cambiadas (4 rlca)
+C 0x9AAC lo que pinta
+C 0x9AAF el siguiente byte del dibujo
+C 0x9AB3 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9AB7 el byte del dibujo
+C 0x9AB8 las dos mitades cambiadas (4 rlca)
+C 0x9ABC lo que pinta
+C 0x9ABF el siguiente byte del dibujo
+C 0x9AC3 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9AC7 el byte del dibujo
+C 0x9AC8 las dos mitades cambiadas (4 rlca)
+C 0x9ACC lo que pinta
+C 0x9ACF el siguiente byte del dibujo
+C 0x9AD3 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9AD7 el byte del dibujo
+C 0x9AD8 las dos mitades cambiadas (4 rlca)
+C 0x9ADC lo que pinta
+C 0x9AE5 lo que pinta
+C 0x9AE8 el siguiente byte del dibujo
+C 0x9AEC la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9AF0 el byte del dibujo
+C 0x9AF1 lo que pinta
+C 0x9AF4 el siguiente byte del dibujo
+C 0x9AF8 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9AFC el byte del dibujo
+C 0x9AFD lo que pinta
+C 0x9B00 el siguiente byte del dibujo
+C 0x9B04 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9B08 el byte del dibujo
+C 0x9B09 lo que pinta
+C 0x9B0C el siguiente byte del dibujo
+C 0x9B10 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9B14 el byte del dibujo
+C 0x9B15 lo que pinta
+C 0x9B18 el siguiente byte del dibujo
+C 0x9B1C la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9B20 el byte del dibujo
+C 0x9B21 lo que pinta
+C 0x9B24 el siguiente byte del dibujo
+C 0x9B28 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9B2C el byte del dibujo
+C 0x9B2D lo que pinta
+C 0x9B30 el siguiente byte del dibujo
+C 0x9B34 la fila de abajo (32 bytes, sin cruzar pagina)
+C 0x9B38 el byte del dibujo
+C 0x9B39 lo que pinta
+C 0x444C un byte mas
+C 0x444F un byte mas
+C 0x4455 un byte mas
+C 0x4458 un byte mas
+C 0x445E un byte mas
+C 0x4461 un byte mas
+C 0x4467 un byte mas
+C 0x446A un byte mas
+C 0x4470 un byte mas
+C 0x4473 un byte mas
+C 0x4479 un byte mas
+C 0x447C un byte mas
+C 0x4482 un byte mas
+C 0x4485 un byte mas
+C 0x448B un byte mas
+C 0x448E un byte mas
+C 0x4494 un byte mas
+C 0x4497 un byte mas
+C 0x449D un byte mas
+C 0x44A0 un byte mas
+C 0x44A6 un byte mas
+C 0x44AE un byte mas
+C 0x44B1 un byte mas
+C 0x44B7 un byte mas
+C 0x44BA un byte mas
+C 0x44C0 un byte mas
+C 0x44C3 un byte mas
+C 0x44C9 un byte mas
+C 0x44CC un byte mas
+C 0x44D2 un byte mas
+C 0x44D5 un byte mas
+C 0x44DB un byte mas
+C 0x44DE un byte mas
+C 0x44E4 un byte mas
+C 0x44E7 un byte mas
+C 0x44ED un byte mas
+C 0x44F0 un byte mas
+C 0x44F6 un byte mas
+C 0x44F9 un byte mas
+C 0x44FF un byte mas
+C 0x4502 un byte mas
+C 0x4508 un byte mas
+C 0x9A13 un byte del dibujo
+C 0x9A16 la fila de abajo
+C 0x9A17 un byte del dibujo
+C 0x9A1A la fila de abajo
+C 0x9A1B un byte del dibujo
+C 0x9A1E la fila de abajo
+C 0x9A1F un byte del dibujo
+C 0x9A22 la fila de abajo
+C 0x9A23 un byte del dibujo
+C 0x9A26 la fila de abajo
+C 0x9A27 un byte del dibujo
+C 0x9A2A la fila de abajo
+C 0x9A2B un byte del dibujo
+C 0x9A2E la fila de abajo
+C 0x9A2F un byte del dibujo
+C 0x9DA1 un bit sale por la izquierda...
+C 0x9DA2 ...y entra por la izquierda de C: queda al reves
+C 0x9DA4 un bit sale por la izquierda...
+C 0x9DA5 ...y entra por la izquierda de C: queda al reves
+C 0x9DA7 un bit sale por la izquierda...
+C 0x9DA8 ...y entra por la izquierda de C: queda al reves
+C 0x9DAA un bit sale por la izquierda...
+C 0x9DAB ...y entra por la izquierda de C: queda al reves
+C 0x9DAD un bit sale por la izquierda...
+C 0x9DAE ...y entra por la izquierda de C: queda al reves
+C 0x9DB0 un bit sale por la izquierda...
+C 0x9DB1 ...y entra por la izquierda de C: queda al reves
+C 0x9DB3 un bit sale por la izquierda...
+C 0x9DB4 ...y entra por la izquierda de C: queda al reves
+C 0x9DB6 un bit sale por la izquierda...
+C 0x9DB7 ...y entra por la izquierda de C: queda al reves
+C 0x9EB3 se guardan todos los registros
+C 0x9EBA los alternativos tambien
+C 0x9EC8 y vuelven en orden inverso
+C 0xA08E sin interrupciones mientras se preparan
+C 0xA095 los tres canales y el ruido, 0x4C bytes desde 0xA801, a cero
+C 0xA0A7 canal 0: el guion HL
+C 0xA0AC canal 1: el guion DE
+C 0xA0B3 canal 2: el guion BC
+C 0x3A4D la siguiente entrada (5 bytes)
+C 0x3A52 su X
+C 0x3A5A el jugador esta antes de ella?
+C 0x3A5F la X de la siguiente
+C 0x3A65 y despues de esta?
+C 0x3A69 el fondo empieza en la X del punto
+C 0x3A8C la Y del punto
+C 0x3A93 el fondo quieto, sin rectangulos sucios ni media columna
+C 0x49BD el bloque: su direccion en la lista
+C 0x49CC no es de la clase que se busca
+C 0x49D1 su X derecha
+C 0x49D8 el objeto esta a su izquierda?
+C 0x49E6 su X izquierda
+C 0x49EC el objeto (mas su ancho) esta a su derecha?
+C 0x49F1 su Y de arriba y de abajo
+C 0x49FD la Y del objeto y la de su pie
+C 0x4A02 se cruzan: este bloque
+C 0x431E / 2
+C 0x4324 / 2: la columna de bloques en L
+C 0x432A / 8 en DE
+C 0x4336 las variantes: un bit por columna de bloques en cada fila (0x40 bytes por fila)
+C 0x4348 la columna en la primera fila del mapa (0x57D7)
+C 0x42F7 el caracter de la tira
+C 0x42FC * 8
+C 0x42FF + los dibujos del fondo
+C 0x430E 8 filas de pixeles abajo
+C 0x4313 dos mas en la tira (la tira es de 34)
+C 0x3C38 la paridad del desplazamiento del fondo
+C 0x3C3C en columnas enteras
+C 0x3C40 la fila * 34: su sitio en la tira
+C 0x3C4D + la columna
+C 0x3C53 + la tira
+C 0x3C57 empieza en media columna?
+C 0x3C6C una columna menos
+C 0x3C73 cambia de media columna
+C 0x9280 el espejo C columnas mas alla
+C 0x928A la letra siguiente
+C 0x928F la fila siguiente
+C 0x9293 en el marcador: la fila 0x20 de la VRAM
+C 0x929A sus colores
+C 0x929F el texto del titulo otra vez
